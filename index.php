@@ -1,314 +1,352 @@
 <?php
+/**
+ * index.php — Trang chủ Rạp Chiếu Phim Mini (Dark Cinema giống video demo CineMê)
+ */
+
 declare(strict_types=1);
 
-require_once __DIR__ . '/inc/config.php';
+require __DIR__ . '/inc/config.php';
 
-use App\Data\KhoSuKien;
-use App\Services\GioHang;
+use App\Data\KhoPhim;
+use App\Data\KhoRap;
 
-$kho = new KhoSuKien(db());
-$gio = new GioHang();
-$tatCa = $kho->tatCa(6);
-$noiBat = array_slice($tatCa, 0, 3);
+$khoRap  = new KhoRap(db());
+$khoPhim = new KhoPhim(db());
 
-$daXem = [];
-$cookieDaXem = $_COOKIE['da_xem'] ?? '';
-if ($cookieDaXem !== '') {
-    $cacId = explode(',', $cookieDaXem);
-    $idsHopLe = [];
-    foreach ($cacId as $idStr) {
-        $idInt = filter_var($idStr, FILTER_VALIDATE_INT);
-        if ($idInt !== false && $idInt > 0) {
-            $idsHopLe[] = $idInt;
-        }
-    }
-    if (!empty($idsHopLe)) {
-        $daXem = $kho->layTheoIds(array_slice($idsHopLe, 0, 4));
-    }
+$ngayLoc = trim(chuoi($_GET['ngay'] ?? ''));
+if ($ngayLoc !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $ngayLoc)) {
+    $ngayLoc = '';
 }
 
-$tieuDe    = 'Trang chủ - Cổng thông tin sự kiện sinh viên UED';
-$trang     = 'index';
-$bodyClass = 'khung-trang-grid';
+$tatCaSuat = $khoRap->danhSachSuatChieu(null, null);
+$dsSuat = $ngayLoc !== '' ? $khoRap->danhSachSuatChieu(null, $ngayLoc) : $tatCaSuat;
 
+// Danh sách ngày có suất chiếu cho thẻ ngày hình vuông màu cam
+$ngayCoSuat = [];
+foreach ($tatCaSuat as $s) {
+    $ts = strtotime($s['bat_dau']);
+    $dIso = date('Y-m-d', $ts);
+    $ngayCoSuat[$dIso] = [
+        'day'   => date('d', $ts),
+        'month' => 'Th' . date('n', $ts),
+    ];
+}
+
+// Gom suất chiếu theo từng phim
+$theoPhim = [];
+foreach ($dsSuat as $s) {
+    $pid = (int)$s['phim_id'];
+    if (!isset($theoPhim[$pid])) {
+        $theoPhim[$pid] = [
+            'phim_id'      => $pid,
+            'ten_phim'     => $s['ten_phim'],
+            'poster'       => $s['poster'],
+            'thoi_luong'   => $s['thoi_luong'],
+            'do_tuoi'      => $s['do_tuoi'],
+            'ten_the_loai' => $s['ten_the_loai'],
+            'mo_ta'        => $s['mo_ta'],
+            'suat'         => [],
+        ];
+    }
+    $theoPhim[$pid]['suat'][] = $s;
+}
+
+$phimDangChieu = $khoPhim->trang(['trang_thai' => 'dang_chieu'], 'moi', 8, 0);
+$phimSapChieu  = $khoPhim->trang(['trang_thai' => 'sap_chieu'], 'moi', 8, 0);
+$heroSlides    = array_slice($phimDangChieu, 0, 4);
+$topHotStrip   = array_slice($phimDangChieu, 0, 7);
+
+$tb = flash();
+$tieuDe = 'Trang chủ & Lịch chiếu';
+$trang  = 'index';
 require __DIR__ . '/inc/header.php';
 ?>
 
-<main class="vung-chinh noi-dung-chinh">
-  <section class="hero">
-    <div class="hero__noi-dung">
-      <div class="hero__co-quan">
-        <span class="hero__badge">ĐOÀN TRƯỜNG – HỘI SINH VIÊN ĐHSP ĐÀ NẴNG</span>
-        <span class="hero__nam-hoc">Năm học 2026 – 2027</span>
-      </div>
-      <h1>
-        Cổng Đăng Ký Hoạt Động &amp;
-        <span class="text-highlight">Tích Lũy Điểm Rèn Luyện</span>
-      </h1>
-      <p class="hero__mota">
-        Hệ thống chính thức ghi nhận, cấp vé điện tử E-Ticket và đồng bộ Điểm rèn luyện tự động cho sinh viên tham gia các hoạt động phong trào, hội thảo học thuật, văn hóa nghệ thuật và thể dục thể thao tại Trường ĐH Sư Phạm – Đại học Đà Nẵng.
-      </p>
-      <div class="hero__cta">
-        <a href="danh-sach.php" class="nut-bam nut-nhan">
-          <?= uiIcon('calendar', '', 15) ?> Khám phá các sự kiện đang mở →
-        </a>
-      </div>
-
-      <div class="hero__quy-chuan-grid">
-        <div class="hero__quy-chuan-item">
-          <span class="icon-hop"><?= uiIcon("pin", "icon-brand", 18) ?></span>
-          <div>
-            <strong>Địa điểm tập trung</strong>
-            <small>Hội trường A, A3 &amp; Nhà đa năng</small>
-          </div>
-        </div>
-        <div class="hero__quy-chuan-item">
-          <span class="icon-hop icon-hop--gold"><?= uiIcon("star", "icon-gold", 18) ?></span>
-          <div>
-            <strong>Điểm rèn luyện</strong>
-            <small>Tích lũy +3 đến +5 ĐRL/sự kiện</small>
-          </div>
-        </div>
-        <div class="hero__quy-chuan-item">
-          <span class="icon-hop"><?= uiIcon("ticket", "icon-brand", 18) ?></span>
-          <div>
-            <strong>Vé E-Ticket</strong>
-            <small>Mã QR điểm danh tại sự kiện</small>
-          </div>
-        </div>
-        <div class="hero__quy-chuan-item">
-          <span class="icon-hop"><?= uiIcon("users", "icon-brand", 18) ?></span>
-          <div>
-            <strong>Đối tượng</strong>
-            <small>Toàn thể sinh viên chính quy UED</small>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero__hinh-anh">
-      <img
-        src="images/hero-image.jpg"
-        alt="Sinh viên năng động tham gia hoạt động tại trường Đại học Sư phạm Đà Nẵng"
-        width="560"
-        height="420"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <div class="hero__the-noi">
-        <div>
-          <strong>Cổng trực tuyến đang mở</strong>
-          <span>Đăng ký giữ chỗ &amp; nhận vé tức thì</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="thoi-tiet-section" aria-labelledby="tieu-de-thoi-tiet">
-    <div class="section-head mb-3">
-      <div>
-        <h2 id="tieu-de-thoi-tiet" class="tieu-de-muc">
-          Thời Tiết &amp; Hoạt Động Hôm Nay
-        </h2>
-        <p class="section-head__mota">
-          Dữ liệu quan trắc thời gian thực tại khuôn viên Trường ĐH Sư Phạm – Đại học Đà Nẵng từ Open-Meteo REST API.
-        </p>
-      </div>
-    </div>
-    <div id="khoi-thoi-tiet-widget">
-      <noscript>
-        <div class="thoi-tiet-card" style="padding: 1.25rem; border: 1px dashed var(--border-nhat, #cbd5e1); border-radius: var(--radius-vua, 8px); background: var(--nen-surface, #ffffff);">
-          <p class="mb-1" style="color: var(--chu-chinh, #0f172a); font-weight: 600;">
-            ⚠️ Tiện ích thời tiết yêu cầu JavaScript để nạp dữ liệu động:
-          </p>
-          <p class="mb-0" style="color: var(--chu-phu, #475569); font-size: var(--co-chu-nho, 0.875rem);">
-            Vui lòng bật JavaScript trên trình duyệt của bạn để xem nhiệt độ và gợi ý hoạt động ngoài trời theo thời gian thực tại khuôn viên Trường ĐH Sư phạm Đà Nẵng (Open-Meteo REST API).
-          </p>
-        </div>
-      </noscript>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <div>
-        <h2 class="tieu-de-muc">Sự kiện nổi bật</h2>
-        <p class="section-head__mota">
-          3 hoạt động tiêu biểu được sinh viên quan tâm nhiều nhất tuần này — Lưới thẻ tự động co giãn và xuống dòng linh hoạt.
-        </p>
-      </div>
-      <a href="danh-sach.php" class="nut-bam nut-nho">Xem tất cả sự kiện →</a>
-    </div>
-
-    <div class="luoi-3-the-tu-dong">
-      <?php foreach ($noiBat as $sp): ?>
-        <article class="the-tin">
-          <div class="the-tin__media">
-            <span class="<?= e($sp->badgeClass ?: 'badge') ?>"><?= e($sp->tenDanhMuc) ?></span>
-            <img
-              src="<?= e($sp->hinhAnh) ?>"
-              alt="<?= e($sp->ten) ?>"
-              width="360"
-              height="225"
-              loading="lazy"
-            />
-          </div>
-          <div class="the-tin__body">
-            <h3><?= e($sp->ten) ?></h3>
-            <p class="event-meta">Thời gian: <?= e($sp->thoiGian) ?>, <?= e($sp->ngay) ?></p>
-            <p class="event-meta">Địa điểm: <?= e($sp->diaDiem) ?></p>
-            <p class="event-meta">Quyền lợi: +<?= (int)$sp->diemRenLuyen ?> điểm rèn luyện</p>
-            <div class="the-tin__actions mt-3">
-              <a href="chi-tiet.php?id=<?= $sp->id ?>" class="nut-bam nut-nhan nut-nho">
-                Xem chi tiết
-              </a>
-              <?php if ($gio->daXacNhan($sp->id)): ?>
-                <a href="gio-hang.php#da-xac-nhan" class="nut-bam nut-phu nut-nho" style="color:#16a34a; background:rgba(34,197,94,0.12); border-color:rgba(34,197,94,0.3); font-weight:700;" title="Bạn đã đăng ký thành công sự kiện này (1 vé)">
-                  ✓ Đã đăng ký
-                </a>
-              <?php elseif ($gio->dangChoXacNhan($sp->id)): ?>
-                <a href="gio-hang.php" class="nut-bam nut-phu nut-nho" style="color:#d97706; background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.3); font-weight:700;" title="Sự kiện đang chờ xác nhận - Bấm để xác nhận">
-                  ⏳ Chờ xác nhận
-                </a>
-              <?php else: ?>
-                <form action="gio-hang.php" method="POST" style="margin:0; display:inline;">
-                  <?= csrfField() ?>
-                  <input type="hidden" name="hanh_dong" value="them">
-                  <input type="hidden" name="id" value="<?= $sp->id ?>">
-                  <input type="hidden" name="so_luong" value="1">
-                  <button type="submit" class="nut-bam nut-nho" title="Đăng ký tham gia sự kiện (1 vé)" style="cursor:pointer;">
-                    + Đăng ký
-                  </button>
-                </form>
-              <?php endif; ?>
-              <button
-                type="button"
-                class="nut-yeu-thich"
-                data-id="<?= $sp->id ?>"
-                aria-pressed="false"
-                aria-label="Lưu tin - Lưu sự kiện <?= e($sp->ten) ?>"
-                title="Lưu sự kiện vào danh sách yêu thích"
-              >
-                <?= uiIcon("heart", "", 13) ?> Lưu
-              </button>
+<!-- HERO BANNER + PHIM HOT TRONG THÁNG (1..7) -->
+<?php if (!empty($heroSlides)): ?>
+<section class="cm-hero" aria-label="Phim nổi bật">
+  <div id="cmHeroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5500">
+    <div class="carousel-inner">
+      <?php foreach ($heroSlides as $idx => $slide): ?>
+        <div class="carousel-item <?= $idx === 0 ? 'active' : '' ?>">
+          <div class="cm-hero__slide">
+            <div class="cm-hero__bg" style="background-image:url('<?= e($slide['poster'] ?: '') ?>');"></div>
+            <div class="cm-hero__overlay"></div>
+            <div class="container cm-hero__content">
+              <div class="row align-items-center">
+                <div class="col-lg-8">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-danger fw-bold px-2 py-1"><?= e($slide['do_tuoi']) ?></span>
+                    <span class="small text-cm-muted"><?= e($slide['ten_the_loai']) ?> &bull; <?= (int)$slide['thoi_luong'] ?> phút</span>
+                  </div>
+                  <h1 class="display-5 fw-bold text-uppercase mb-3"><?= e($slide['ten']) ?></h1>
+                  <p class="text-cm-muted mb-4" style="max-width:600px;">
+                    <?= e(mb_strimwidth((string)$slide['mo_ta'], 0, 175, '...')) ?>
+                  </p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a href="chi-tiet-phim.php?id=<?= (int)$slide['id'] ?>" class="btn cm-btn-orange px-4 py-2">
+                      <i class="bi bi-ticket-perforated-fill me-1"></i> Mua vé
+                    </a>
+                    <a href="chi-tiet-phim.php?id=<?= (int)$slide['id'] ?>" class="btn btn-outline-light px-4 py-2">
+                      <i class="bi bi-info-circle me-1"></i> Xem chi tiết
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </article>
+        </div>
       <?php endforeach; ?>
     </div>
-  </section>
 
-  <?php if (!empty($daXem)): ?>
-    <section class="mt-5">
-      <div class="section-head mb-3">
-        <div>
-          <h2 class="tieu-de-muc">Sự kiện đã xem gần đây</h2>
-          <p class="section-head__mota">
-            Các sự kiện bạn đã quan tâm và truy cập trong các phiên duyệt web vừa qua (lưu bằng Cookie an toàn).
-          </p>
+    <button class="carousel-control-prev" type="button" data-bs-target="#cmHeroCarousel" data-bs-slide="prev" aria-label="Phim trước">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#cmHeroCarousel" data-bs-slide="next" aria-label="Phim tiếp">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <?php if (!empty($topHotStrip)): ?>
+  <div class="cm-hot-strip">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-danger px-2 py-1 fw-bold"><i class="bi bi-fire me-1"></i>HOT</span>
+          <h2 class="h6 fw-bold text-uppercase mb-0 text-white">Phim Hot Trong Tháng</h2>
+        </div>
+        <a href="phim.php" class="small text-decoration-none" style="color:var(--cm-orange);">Xem tất cả &rarr;</a>
+      </div>
+
+      <div class="cm-hot-strip__grid">
+        <?php foreach ($topHotStrip as $rankIdx => $hp): ?>
+          <a href="chi-tiet-phim.php?id=<?= (int)$hp['id'] ?>" class="cm-hot-card">
+            <span class="cm-hot-card__rank" aria-hidden="true"><?= $rankIdx + 1 ?></span>
+            <div class="cm-hot-card__poster">
+              <img src="<?= e($hp['poster'] ?: '') ?>" alt="<?= e($hp['ten']) ?>" loading="lazy">
+            </div>
+            <div class="cm-hot-card__title"><?= e($hp['ten']) ?></div>
+          </a>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </div>
+  <?php endif; ?>
+</section>
+<?php endif; ?>
+
+<!-- DẢI BĂNG RÔN CHÉO (MARQUEE) -->
+<div class="cm-marquee-wrap" aria-hidden="true">
+  <div class="cm-marquee-band cm-marquee-band--orange">
+    <div class="cm-marquee-track">
+      <span>CHÀO MỪNG BẠN ĐẾN VỚI CINEMINI</span><span>&bull;</span>
+      <span>CHÀO MỪNG BẠN ĐẾN VỚI CINEMINI</span><span>&bull;</span>
+      <span>CHÀO MỪNG BẠN ĐẾN VỚI CINEMINI</span><span>&bull;</span>
+      <span>CHÀO MỪNG BẠN ĐẾN VỚI CINEMINI</span><span>&bull;</span>
+      <span>CHÀO MỪNG BẠN ĐẾN VỚI CINEMINI</span><span>&bull;</span>
+      <span>CHÀO MỪNG BẠN ĐẾN VỚI CINEMINI</span>
+    </div>
+  </div>
+  <div class="cm-marquee-band cm-marquee-band--dark">
+    <div class="cm-marquee-track">
+      <span>XEM LÀ MÊ</span><span>&bull;</span>
+      <span>ĐẶT VÉ NHANH CHÓNG</span><span>&bull;</span>
+      <span>GIỮ GHẾ 10 PHÚT</span><span>&bull;</span>
+      <span>VÉ ĐIỆN TỬ QR</span><span>&bull;</span>
+      <span>XEM LÀ MÊ</span><span>&bull;</span>
+      <span>ĐẶT VÉ NHANH CHÓNG</span><span>&bull;</span>
+      <span>GIỮ GHẾ 10 PHÚT</span><span>&bull;</span>
+      <span>VÉ ĐIỆN TỬ QR</span>
+    </div>
+  </div>
+</div>
+
+<main class="container pb-5">
+  <!-- THANH TIẾN TRÌNH 4 BƯỚC -->
+  <nav class="cm-stepper" aria-label="Quy trình đặt vé">
+    <div class="cm-step is-active">
+      <span class="cm-step__circle">1</span>
+      <span class="cm-step__label">Trang chủ</span>
+    </div>
+    <div class="cm-step">
+      <span class="cm-step__circle">2</span>
+      <span class="cm-step__label">Chọn phim</span>
+    </div>
+    <div class="cm-step">
+      <span class="cm-step__circle">3</span>
+      <span class="cm-step__label">Đặt vé</span>
+    </div>
+    <div class="cm-step">
+      <span class="cm-step__circle">4</span>
+      <span class="cm-step__label">Thanh toán</span>
+    </div>
+  </nav>
+
+  <?php if ($tb): ?>
+    <div class="alert alert-success" role="status"><?= e($tb) ?></div>
+  <?php endif; ?>
+
+  <!-- MỤC PHIM (Đang chiếu / Sắp chiếu) -->
+  <section class="mb-5" aria-label="Danh sách phim">
+    <div class="gx-section-header">
+      <div class="d-flex align-items-center flex-wrap gap-4">
+        <h2 class="gx-section-title">Phim</h2>
+        <div class="gx-tabs" role="tablist">
+          <button type="button" class="gx-tab-btn is-active" data-gx-tab="dang-chieu" role="tab" aria-selected="true">Đang chiếu</button>
+          <button type="button" class="gx-tab-btn" data-gx-tab="sap-chieu" role="tab" aria-selected="false">Sắp chiếu</button>
         </div>
       </div>
-      <div class="luoi-3-the-tu-dong">
-        <?php foreach ($daXem as $sp): ?>
-          <article class="the-tin">
-            <div class="the-tin__media">
-              <span class="<?= e($sp->badgeClass ?: 'badge') ?>"><?= e($sp->tenDanhMuc) ?></span>
-              <img
-                src="<?= e($sp->hinhAnh) ?>"
-                alt="<?= e($sp->ten) ?>"
-                width="360"
-                height="225"
-                loading="lazy"
-              />
-            </div>
-            <div class="the-tin__body">
-              <h3><?= e($sp->ten) ?></h3>
-              <p class="event-meta">Thời gian: <?= e($sp->thoiGian) ?>, <?= e($sp->ngay) ?></p>
-              <p class="event-meta">Địa điểm: <?= e($sp->diaDiem) ?></p>
-              <p class="event-meta">Quyền lợi: +<?= (int)$sp->diemRenLuyen ?> điểm rèn luyện</p>
-              <div class="the-tin__actions mt-3">
-                <a href="chi-tiet.php?id=<?= $sp->id ?>" class="nut-bam nut-nhan nut-nho">
+      <a href="phim.php" class="btn btn-outline-primary btn-sm px-3">
+        Xem tất cả <i class="bi bi-chevron-right"></i>
+      </a>
+    </div>
+
+    <div id="gx-panel-dang-chieu" class="row g-3 g-md-4">
+      <?php foreach ($phimDangChieu as $p): ?>
+        <?php $ageClass = 'gx-age-badge--' . preg_replace('/[^A-Za-z0-9]/', '', (string)$p['do_tuoi']); ?>
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="gx-movie-card">
+            <div class="gx-poster-wrap">
+              <img src="<?= e($p['poster'] ?: '') ?>" alt="Poster <?= e($p['ten']) ?>" class="gx-poster-img" loading="lazy">
+              <span class="gx-age-badge <?= e($ageClass) ?>"><?= e($p['do_tuoi']) ?></span>
+              <span class="gx-duration-badge"><i class="bi bi-clock me-1"></i><?= (int)$p['thoi_luong'] ?>p</span>
+              <div class="gx-poster-overlay">
+                <a href="chi-tiet-phim.php?id=<?= (int)$p['id'] ?>" class="btn cm-btn-orange btn-sm w-75">
+                  <i class="bi bi-ticket-perforated-fill me-1"></i> Mua vé
+                </a>
+                <a href="chi-tiet-phim.php?id=<?= (int)$p['id'] ?>" class="btn btn-outline-light btn-sm w-75">
                   Xem chi tiết
                 </a>
-                <?php if ($gio->daXacNhan($sp->id)): ?>
-                  <a href="gio-hang.php#da-xac-nhan" class="nut-bam nut-phu nut-nho" style="color:#16a34a; background:rgba(34,197,94,0.12); border-color:rgba(34,197,94,0.3); font-weight:700;" title="Bạn đã đăng ký thành công sự kiện này (1 vé)">
-                    ✓ Đã đăng ký
+              </div>
+            </div>
+            <h3 class="gx-movie-title">
+              <a href="chi-tiet-phim.php?id=<?= (int)$p['id'] ?>"><?= e($p['ten']) ?></a>
+            </h3>
+            <div class="small text-cm-muted"><?= e($p['ten_the_loai']) ?></div>
+          </article>
+        </div>
+      <?php endforeach; ?>
+    </div>
+
+    <div id="gx-panel-sap-chieu" class="row g-3 g-md-4 d-none">
+      <?php if (empty($phimSapChieu)): ?>
+        <div class="col-12">
+          <div class="cm-panel text-center py-4 text-cm-muted">Hiện chưa có phim sắp chiếu mới.</div>
+        </div>
+      <?php else: ?>
+        <?php foreach ($phimSapChieu as $p): ?>
+          <?php $ageClass = 'gx-age-badge--' . preg_replace('/[^A-Za-z0-9]/', '', (string)$p['do_tuoi']); ?>
+          <div class="col-6 col-md-4 col-lg-3">
+            <article class="gx-movie-card">
+              <div class="gx-poster-wrap">
+                <img src="<?= e($p['poster'] ?: '') ?>" alt="Poster <?= e($p['ten']) ?>" class="gx-poster-img" loading="lazy">
+                <span class="gx-age-badge <?= e($ageClass) ?>"><?= e($p['do_tuoi']) ?></span>
+                <span class="gx-duration-badge"><?= e(date('d/m', strtotime($p['ngay_khoi_chieu']))) ?></span>
+                <div class="gx-poster-overlay">
+                  <a href="chi-tiet-phim.php?id=<?= (int)$p['id'] ?>" class="btn btn-outline-light btn-sm w-75">
+                    Xem chi tiết
                   </a>
-                <?php elseif ($gio->dangChoXacNhan($sp->id)): ?>
-                  <a href="gio-hang.php" class="nut-bam nut-phu nut-nho" style="color:#d97706; background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.3); font-weight:700;" title="Sự kiện đang chờ xác nhận - Bấm để xác nhận">
-                    ⏳ Chờ xác nhận
-                  </a>
-                <?php else: ?>
-                  <form action="gio-hang.php" method="POST" style="margin:0; display:inline;">
-                    <?= csrfField() ?>
-                    <input type="hidden" name="hanh_dong" value="them">
-                    <input type="hidden" name="id" value="<?= $sp->id ?>">
-                    <input type="hidden" name="so_luong" value="1">
-                    <button type="submit" class="nut-bam nut-nho" title="Đăng ký tham gia sự kiện (1 vé)" style="cursor:pointer;">
-                      + Đăng ký
-                    </button>
-                  </form>
-                <?php endif; ?>
-                <button
-                  type="button"
-                  class="nut-yeu-thich"
-                  data-id="<?= $sp->id ?>"
-                  aria-pressed="false"
-                  aria-label="Lưu tin - Lưu sự kiện <?= e($sp->ten) ?>"
-                  title="Lưu sự kiện vào danh sách yêu thích"
-                >
-                  <?= uiIcon("heart", "", 13) ?> Lưu
-                </button>
+                </div>
+              </div>
+              <h3 class="gx-movie-title">
+                <a href="chi-tiet-phim.php?id=<?= (int)$p['id'] ?>"><?= e($p['ten']) ?></a>
+              </h3>
+              <div class="small text-cm-muted"><?= e($p['ten_the_loai']) ?> &bull; <?= e(date('d/m/Y', strtotime($p['ngay_khoi_chieu']))) ?></div>
+            </article>
+          </div>
+        <?php endforeach; ?>
+      <?php endif; ?>
+    </div>
+  </section>
+
+  <!-- MỤC LỊCH CHIẾU (Thẻ ngày vuông màu cam giống video) -->
+  <section id="lich-chieu" aria-label="Lịch chiếu phim theo ngày">
+    <div class="gx-section-header">
+      <div>
+        <h2 class="gx-section-title mb-1">Lịch Chiếu Tại Rạp</h2>
+        <p class="small text-cm-muted mb-0">Chọn ngày và suất chiếu để mở sơ đồ ghế ngồi.</p>
+      </div>
+    </div>
+
+    <div class="cm-date-squares mb-4">
+      <a href="index.php#lich-chieu" class="cm-date-square <?= $ngayLoc === '' ? 'is-active' : '' ?>">
+        <span class="cm-date-square__day"><i class="bi bi-calendar3"></i></span>
+        <span class="cm-date-square__month">Tất cả</span>
+      </a>
+      <?php foreach ($ngayCoSuat as $dIso => $dInfo): ?>
+        <a href="index.php?ngay=<?= e($dIso) ?>#lich-chieu"
+           class="cm-date-square <?= $ngayLoc === $dIso ? 'is-active' : '' ?>">
+          <span class="cm-date-square__day"><?= e($dInfo['day']) ?></span>
+          <span class="cm-date-square__month"><?= e($dInfo['month']) ?></span>
+        </a>
+      <?php endforeach; ?>
+    </div>
+
+    <?php if (empty($theoPhim)): ?>
+      <div class="cm-panel text-center py-5">
+        <p class="fw-semibold mb-2">Chưa có suất chiếu nào trong ngày đã chọn.</p>
+        <a href="index.php#lich-chieu" class="btn btn-outline-primary btn-sm">Xem toàn bộ lịch chiếu</a>
+      </div>
+    <?php else: ?>
+      <div class="d-flex flex-column gap-3">
+        <?php foreach ($theoPhim as $p): ?>
+          <article class="cm-movie-row">
+            <a href="chi-tiet-phim.php?id=<?= (int)$p['phim_id'] ?>" class="flex-shrink-0">
+              <img src="<?= e($p['poster'] ?: '') ?>" alt="Poster <?= e($p['ten_phim']) ?>" class="cm-poster" width="115" height="168">
+            </a>
+            <div class="flex-grow-1">
+              <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                <span class="cm-age-tag"><?= e($p['do_tuoi']) ?></span>
+                <span class="small text-cm-muted"><?= e($p['ten_the_loai']) ?> &bull; <?= (int)$p['thoi_luong'] ?> phút</span>
+              </div>
+              <h3 class="h5 fw-bold mb-1">
+                <a href="chi-tiet-phim.php?id=<?= (int)$p['phim_id'] ?>" class="text-decoration-none text-white">
+                  <?= e($p['ten_phim']) ?>
+                </a>
+              </h3>
+              <p class="small text-cm-muted mb-3">
+                <?= e(mb_strimwidth((string)$p['mo_ta'], 0, 210, '...')) ?>
+                <a href="chi-tiet-phim.php?id=<?= (int)$p['phim_id'] ?>" class="text-decoration-none fw-semibold ms-1" style="color:var(--cm-orange);">Xem chi tiết &rarr;</a>
+              </p>
+
+              <div class="d-flex flex-wrap gap-2">
+                <?php foreach ($p['suat'] as $sc): ?>
+                  <?php $con = max(0, (int)$sc['tong_ghe'] - (int)$sc['da_ban']); ?>
+                  <?php if ($con > 0): ?>
+                    <a href="chon-ghe.php?suat_id=<?= (int)$sc['id'] ?>" class="gx-showtime-btn">
+                      <span class="gx-showtime-btn__time"><?= e(date('H:i', strtotime($sc['bat_dau']))) ?></span>
+                      <span class="gx-showtime-btn__meta"><?= e(date('d/m', strtotime($sc['bat_dau']))) ?> &bull; Còn <?= $con ?> ghế</span>
+                    </a>
+                  <?php else: ?>
+                    <span class="gx-showtime-btn opacity-50" aria-disabled="true">
+                      <span class="gx-showtime-btn__time"><?= e(date('H:i', strtotime($sc['bat_dau']))) ?></span>
+                      <span class="gx-showtime-btn__meta">Hết vé</span>
+                    </span>
+                  <?php endif; ?>
+                <?php endforeach; ?>
               </div>
             </div>
           </article>
         <?php endforeach; ?>
       </div>
-    </section>
-  <?php endif; ?>
-
-  <section class="khung-gioi-thieu">
-    <h2>Giới thiệu UniEvent</h2>
-    <p>
-      UniEvent là nền tảng quản lý sự kiện toàn diện cho sinh viên và cán bộ
-      giảng viên Trường Đại học Sư phạm – Đại học Đà Nẵng. Giúp bạn dễ dàng
-      khám phá, tham gia và lưu giữ những kỷ niệm thời thanh xuân ý nghĩa
-      nhất.
-    </p>
-    <a href="lien-he.php" class="nut-bam nut-vang">
-      Tham gia cùng chúng tôi
-    </a>
+    <?php endif; ?>
   </section>
 </main>
 
-<aside class="vung-ben chi-hien-tren-may-tinh">
-  <div class="widget">
-    <h3>Thông báo mới</h3>
-    <ul>
-      <li>Hạn đăng ký giải bóng đá sinh viên kết thúc vào 20/10.</li>
-      <li>Hội trường A1 đang hoàn tất bảo trì hệ thống âm thanh, ánh sáng.</li>
-      <li>Mở cổng đăng ký tình nguyện viên tiếp sức mùa thi 2026.</li>
-    </ul>
-  </div>
-
-  <div class="widget">
-    <h3>Lưu ý sinh viên</h3>
-    <p>
-      Mỗi sinh viên cần tham gia tối thiểu 3 hoạt động/học kỳ để đủ điều kiện
-      xét điểm rèn luyện loại Khá trở lên.
-    </p>
-  </div>
-
-  <div class="widget">
-    <h3>Lịch tuần này</h3>
-    <ol>
-      <li>22/10: Bóng đá nam</li>
-      <li>28/10: Hội thảo AI</li>
-      <li>30/10: Nhạc hội</li>
-    </ol>
-  </div>
-</aside>
-
-<script type="module" src="js/trang-chu.js"></script>
+<script>
+document.querySelectorAll('[data-gx-tab]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var target = btn.getAttribute('data-gx-tab');
+    document.querySelectorAll('[data-gx-tab]').forEach(function (b) {
+      b.classList.remove('is-active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    btn.classList.add('is-active');
+    btn.setAttribute('aria-selected', 'true');
+    document.getElementById('gx-panel-dang-chieu').classList.toggle('d-none', target !== 'dang-chieu');
+    document.getElementById('gx-panel-sap-chieu').classList.toggle('d-none', target !== 'sap-chieu');
+  });
+});
+</script>
 
 <?php require __DIR__ . '/inc/footer.php'; ?>
