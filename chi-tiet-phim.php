@@ -46,7 +46,9 @@ require __DIR__ . '/inc/header.php';
       <div class="col-md-9 col-sm-7">
         <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
           <span class="cm-age-tag"><?= e($p['do_tuoi']) ?></span>
-          <span class="badge bg-dark border border-secondary text-white"><?= e($p['ten_the_loai']) ?></span>
+          <a href="phim.php?tl=<?= (int)$p['the_loai_id'] ?>" class="badge bg-dark border border-secondary text-white text-decoration-none">
+            <?= e($p['ten_the_loai']) ?>
+          </a>
           <span class="badge <?= $p['trang_thai'] === 'dang_chieu' ? 'bg-success' : 'bg-secondary' ?>">
             <?= $p['trang_thai'] === 'dang_chieu' ? 'Đang chiếu' : 'Sắp chiếu' ?>
           </span>
@@ -66,6 +68,11 @@ require __DIR__ . '/inc/header.php';
           <dd class="col-sm-9 col-lg-10 mb-0"><?= (int)$p['thoi_luong'] ?> phút</dd>
           <dt class="col-sm-3 col-lg-2 text-cm-muted">Khởi chiếu</dt>
           <dd class="col-sm-9 col-lg-10 mb-0"><?= e(date('d/m/Y', strtotime($p['ngay_khoi_chieu']))) ?></dd>
+          <?php if (!empty($dsSuat)): ?>
+            <?php $giaTu = min(array_map(fn($s) => (int)$s['gia_co_ban'], $dsSuat)); ?>
+            <dt class="col-sm-3 col-lg-2 text-cm-muted">Giá vé từ</dt>
+            <dd class="col-sm-9 col-lg-10 mb-0 fw-bold" style="color:var(--cm-orange);"><?= e(vnd($giaTu)) ?></dd>
+          <?php endif; ?>
         </dl>
 
         <?php if (!empty($dsSuat)): ?>
