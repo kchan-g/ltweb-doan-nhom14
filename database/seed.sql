@@ -1,201 +1,269 @@
 -- ============================================================================
 -- database/seed.sql
--- Dữ liệu khởi tạo mẫu cho website UniEvent (Nhóm 14)
--- Học phần: Thiết kế và Lập trình Web - Học kỳ 1, Năm học 2026 - 2027
--- CSDL: ltweb_nhom14 | Bảng mã: utf8mb4 | Collation: utf8mb4_unicode_ci
--- Mật khẩu chung của mọi tài khoản thử: matkhau123
+-- Dữ liệu mẫu CineMini - Rạp Chiếu Phim Mini (30 phim thật, 140 ghế, 8 suất chiếu)
+-- Mật khẩu chung cho mọi tài khoản thử: matkhau123
 -- ============================================================================
 
 SET NAMES utf8mb4;
-USE ltweb_nhom14;
+USE rap_chieu_phim_mini;
 
--- ----------------------------------------------------------------------------
--- 1. NẠP DANH MỤC SỰ KIỆN (danh_muc)
--- 5 danh mục: Trong đó danh mục ID 5 (tinh-nguyen) cố ý CHƯA có sự kiện nào
--- để kiểm thử ca lọc danh mục rỗng theo đúng yêu cầu đề bài.
--- ----------------------------------------------------------------------------
-INSERT INTO danh_muc (id, ten, slug, mo_ta) VALUES
-(1, 'Hội thảo khoa học & Công nghệ', 'hoi-thao', 'Các buổi tọa đàm, hội thảo học thuật, công nghệ thông tin và AI'),
-(2, 'Cơ hội việc làm & Tuyển dụng', 'viec-lam', 'Ngày hội việc làm, kết nối doanh nghiệp và định hướng kỹ năng nghề nghiệp'),
-(3, 'Văn hóa & Nghệ thuật', 'van-hoa', 'Các đêm nhạc hội, biểu diễn nghệ thuật, giao lưu văn hóa sinh viên'),
-(4, 'Thể thao & Rèn luyện', 'the-thao', 'Các giải đấu bóng đá, cầu lông, điền kinh và hội thao cấp trường'),
-(5, 'Câu lạc bộ & Tình nguyện', 'tinh-nguyen', 'Các hoạt động phong trào tình nguyện hè, chiến dịch tình nguyện Mùa hè xanh');
+-- 1. Thể loại (Thể loại 6 cố ý chưa có phim để kiểm thử bộ lọc rỗng)
+INSERT INTO the_loai (id, ten, slug, mo_ta) VALUES
+(1, 'Hành động & Lịch sử', 'hanh-dong', 'Phim hành động kịch tính và sử thi lịch sử'),
+(2, 'Tâm lý & Tình cảm', 'tam-ly', 'Phim tâm lý xã hội, gia đình và tình cảm'),
+(3, 'Khoa học viễn tưởng', 'vien-tuong', 'Khám phá không gian, tương lai và đa vũ trụ'),
+(4, 'Hoạt hình', 'hoat-hinh', 'Phim hoạt hình dành cho gia đình và thiếu nhi'),
+(5, 'Kinh dị & Giật gân', 'kinh-di', 'Phim kinh dị tâm linh và trinh thám giật gân'),
+(6, 'Tài liệu nghệ thuật', 'tai-lieu', 'Danh mục dự trữ chưa có phim (kiểm thử lọc rỗng)');
 
--- ----------------------------------------------------------------------------
--- 2. NẠP NGƯỜI DÙNG (nguoi_dung)
--- Mật khẩu băm chuẩn: $2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm (matkhau123)
--- 3 tài khoản thử theo đề bài: 1 quan_tri (admin@ued.vn), 2 khach_hang (lan@ued.vn, an@ued.vn)
--- ----------------------------------------------------------------------------
-INSERT INTO nguoi_dung (id, email, ho_ten, mat_khau, vai_tro, so_dien_thoai, ngay_tao) VALUES
-(1, 'admin@ued.vn', 'Quản trị viên UniEvent', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'quan_tri', '0905123456', '2026-09-01 08:00:00'),
-(2, 'lan@ued.vn', 'Nguyễn Thị Lan', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'khach_hang', '0912345678', '2026-09-02 09:30:00'),
-(3, 'an@ued.vn', 'Trần Văn An', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'khach_hang', '0934567890', '2026-09-03 14:15:00'),
-(4, 'hung@ued.vn', 'Đinh Trịnh Ngọc Hưng', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'quan_tri', '0707174128', '2026-09-04 10:00:00'),
-(5, '3120224065@ued.udn.vn', 'Đinh Trịnh Ngọc Hưng (Sinh viên)', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'khach_hang', '0707174128', '2026-09-05 11:00:00'),
-(6, 'dat@ued.vn', 'Lê Phú Đạt', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'khach_hang', '0905130424', '2026-09-06 08:00:00');
+-- 2. Phim (30 bộ phim chiếu rạp mới nhất 10/2026 - 12/2026 kèm poster cục bộ trong img/ & mô tả chi tiết)
+INSERT INTO phim (id, the_loai_id, ten, dao_dien, dien_vien, thoi_luong, do_tuoi, ngay_khoi_chieu, poster, mo_ta, trang_thai) VALUES
+(1, 5, 'Quân Cờ Cuối Cùng (The Final Piece) (JFF2026)', 'Tetsuya Shinohara', 'Ken Watanabe, Kentaro Sakaguchi', 120, 'T18', '2026-12-12', 'img/quân cờ cuối cùng-1796208224781.avif', 'Một kỳ thủ shogi thiên tài bỗng vướng vào vòng xoáy của vụ án mạng hàng loạt khi những quân cờ đắt giá nhất lần lượt biến mất cùng nạn nhân. Thanh tra kỳ cựu buộc phải hợp tác với chàng kỳ thủ trẻ để lần theo dấu vết quá khứ bị che giấu suốt hai thập kỷ.\n\nPhim ghi điểm nhờ nhịp điệu căng thẳng, những màn đấu trí nghẹt thở trên bàn cờ lẫn ngoài đời thực và diễn xuất nội tâm sâu sắc của Ken Watanabe. Phù hợp với khán giả yêu thích dòng phim hình sự trinh thám Nhật Bản chặt chẽ, nhiều cú lật bất ngờ.', 'dang_chieu'),
+(2, 2, 'Bức Thư Tình Cuối Cùng (One Last Love Letter) (JFF2026)', 'Shunji Iwai', 'Suzu Hirose, Masaki Okada', 115, 'T13', '2026-12-12', 'img/bức thư tình cuối cùng-1796208361066.avif', 'Sau sự ra đi đột ngột của người chị gái, cô em gái tình cờ phát hiện một xấp thư tay chưa từng được gửi đi, mở ra câu chuyện tình đầu trong trẻo nhưng đầy tiếc nuối từ thời trung học. Hành trình đi tìm người nhận thư đưa cô gặp lại những con người mang theo vết thương ký ức chưa lành.\n\nVới màu phim dịu nhẹ đặc trưng của điện ảnh Nhật Bản và phần nhạc nền giàu cảm xúc, bộ phim mang đến trải nghiệm chữa lành nhẹ nhàng. Rất đáng xem cho những ai yêu thích phim tâm lý – lãng mạn sâu lắng.', 'dang_chieu'),
+(3, 1, 'Sát Thủ Về Vườn (Sakamoto Days) (JFF2026)', 'Yuichi Fukuda', 'Ren Meguro, Fumiya Takahashi', 118, 'T16', '2026-12-12', 'img/nssV1RhC66B6XKnvF3Tzxj40fcX.webp', 'Taro Sakamoto từng là sát thủ khét tiếng khiến cả thế giới ngầm khiếp sợ, nhưng vì tình yêu, anh quyết định giải nghệ, tăng cân và mở một tiệm tạp hóa bình yên bên vợ con. Thế nhưng, lệnh truy nã bất ngờ khiến hàng loạt sát thủ kéo đến phá rối cuộc sống thường nhật của anh.\n\nDù thân hình tròn trĩnh, Sakamoto vẫn giữ nguyên phản xạ siêu phàm và nguyên tắc "không giết người", tạo nên những pha hành động sáng tạo kết hợp hài hước duyên dáng. Lựa chọn giải trí cực đã cho fan hành động – hài.', 'dang_chieu'),
+(4, 2, 'Khởi Nguyên Giáng Sinh', 'Đang cập nhật', 'Đang cập nhật', 112, 'T16', '2026-12-11', 'img/khoi-nguon-giang-sinh-thumb.jpg@jpeg', 'Đêm Giáng Sinh tại một thị trấn phủ đầy tuyết trắng bỗng trở nên ngột ngạt khi một vị khách không mời xuất hiện tại bữa tiệc đoàn viên của gia đình danh giá. Từng mảnh ghép sự thật về vụ mất tích năm xưa dần lộ diện, đẩy tình thân vào thử thách khắc nghiệt giữa tha thứ và phán xét.\n\nPhim kết hợp khéo léo chất hồi hộp tâm lý với không khí mùa lễ hội, giữ chân người xem đến phút chót nhờ bầu không khí bí ẩn và những xung đột gia đình chân thực.', 'dang_chieu'),
+(5, 1, 'Phi Vụ Bông Tuyết Vàng', 'Đang cập nhật', 'Đang cập nhật', 108, 'T16', '2026-12-11', 'img/phi-vu-500_1795749014281 (1).jpg', 'Khi món bảo vật mang tên "Bông Tuyết Vàng" bị đánh cắp ngay trước đêm hội cuối năm, một nhóm nhân vật bất đắc dĩ gồm ông bố vụng về và những người bạn lắm chiêu buộc phải hợp tác để truy tìm manh mối khắp thành phố.\n\nNhịp phim nhanh, nhiều pha rượt đuổi vui nhộn cùng mảng miếng hài hước duyên dáng và thông điệp ấm áp về gia đình. Phù hợp để đi xem cùng bạn bè hoặc người thân dịp cuối tuần.', 'dang_chieu'),
+(6, 5, 'Đơn Hàng Ma Ám', 'Đang cập nhật', 'Đang cập nhật', 102, 'T18', '2026-12-11', 'img/images.jpg', '"Đơn hàng 0 đồng từ người không hồn" — một cô gái trẻ nhận được kiện hàng lạ lúc nửa đêm dù không hề đặt mua. Kể từ khi mở hộp, hàng loạt hiện tượng kỳ quái, tiếng gõ cửa lúc 3 giờ sáng và bóng đen bí ẩn liên tục bủa vây căn hộ của cô.\n\nPhim khai thác nỗi sợ gần gũi từ thói quen mua sắm online thường ngày, kết hợp âm thanh giật gân và tạo hình ám ảnh. Lựa chọn lý tưởng cho tín đồ kinh dị thích cảm giác thót tim.', 'dang_chieu'),
+(7, 2, 'Người Một Nhà!', 'Ji-won Kang', 'Ryu Seung-ryong, Ha Ji-won, Kim Si-a, Kim Hae-sook', 116, 'T16', '2026-12-11', 'img/933985376_2301467893964942_7221224477506578691_n.jpg', 'Trong mắt người đời, cô bé chỉ là một cá thể bình thường; nhưng với bố mẹ, con là cả thế giới. Khi biến cố bất ngờ ập xuống gia đình nhỏ, người cha do Ryu Seung-ryong thủ vai sẵn sàng đánh đổi tất cả để bảo vệ con gái mình trước áp lực xã hội và pháp luật.\n\nTác phẩm gia đình – tâm lý Hàn Quốc sở hữu kịch bản nhân văn cùng diễn xuất bùng nổ cảm xúc của dàn sao thực lực, hứa hẹn lấy nhiều nước mắt của khán giả.', 'dang_chieu'),
+(8, 3, 'Uranus 2324 - Phiên Bản Đặc Biệt', 'Thanadol Nualsuth', 'Freen Sarocha, Becky Armstrong', 135, 'T18', '2026-12-11', 'img/933341935_1363996999106639_3038526153545093770_n.jpg', 'Lin là nữ phi hành gia gặp sự cố mất liên lạc ngoài không gian sâu thẳm, còn Kath là thợ lặn tự do mang nỗi đau chia lìa. Giữa ranh giới sự sống và cái chết, cả hai bị cuốn qua nhiều dòng thời gian đa vũ trụ khác nhau để tìm cơ hội viết lại định mệnh.\n\nPhiên bản đặc biệt chiếu rạp được bổ sung nhiều phân cảnh chưa từng công bố, hình ảnh vũ trụ – đại dương mãn nhãn và phản ứng hóa học đầy cảm xúc giữa Freen – Becky.', 'dang_chieu'),
+(9, 4, 'Ma Pháp Thiếu Nữ Madoka ☆ Magica - Đêm Walpurgis Xoay Chuyển', 'Yukihiro Miyamoto', 'Aoi Yūki, Chiwa Saitō, Kaori Mizuhashi', 110, 'T13', '2026-12-11', 'img/920291170_964886283108393_5855349257807201030_n.jpg', 'Tiếp nối trực tiếp cái kết gây chấn động của phần Rebellion, thế giới mới do Akemi Homura tạo ra bắt đầu rạn nứt khi ký ức về Ma Pháp Thiếu Nữ và Đêm Walpurgis trỗi dậy. Madoka cùng các đồng đội đứng trước lựa chọn thay đổi trật tự vũ trụ một lần nữa.\n\nHình ảnh siêu thực độc đáo của studio SHAFT kết hợp âm nhạc bi tráng của Yuki Kajiura tạo nên trải nghiệm anime điện ảnh đỉnh cao cho người hâm mộ lâu năm lẫn khán giả yêu thích giả tưởng.', 'dang_chieu'),
+(10, 4, 'Pororo: Giải Cứu Lâu Đài Bánh Kẹo', 'Yoon Je-wan', 'Lee Sun, Lee Mi-ja', 85, 'P', '2026-12-11', 'img/939743262_1176141955104996_2803952865368578644_n.jpg', 'Trong chuyến tham quan Vương quốc Bánh Kẹo ngọt ngào, chú chim cánh cụt nhỏ Pororo và nhóm bạn Loopy, Crong, Petty phát hiện phù thủy gian ác đang âm mưu biến toàn bộ lâu đài thành đá cứng. Cả nhóm phải vượt qua mê cung kẹo dẻo và hợp sức giải cứu vương quốc.\n\nThời lượng 85 phút gọn gàng, màu sắc tươi sáng, lời thoại dễ thương và bài học về tình bạn, rất phù hợp cho các gia đình có trẻ nhỏ.', 'dang_chieu'),
+(11, 5, 'Con Mắt Thứ Ba', 'Đang cập nhật', 'Đang cập nhật', 105, 'T18', '2026-12-04', 'img/con-mat-thu-ba-2_1795169213876.webp', 'Sau một vụ tai nạn nghiêm trọng, nhân vật chính tỉnh dậy với khả năng kỳ lạ: nhìn thấy những linh hồn vất vưởng và ký ức kinh hoàng còn sót lại tại các hiện trường chết chóc. Càng tìm cách chối bỏ, những bóng ma càng tiến sát hơn vào cuộc sống của anh.\n\nPhim mang màu sắc u ám, tiết tấu dồn dập với nhiều cảnh hù dọa bất ngờ và câu chuyện bí ẩn về nguồn gốc "con mắt thứ ba".', 'dang_chieu'),
+(12, 2, 'Bắt Cá Ba Tay', 'Như Trang', 'Thúy Ngân, Steven Nguyễn, Ngô Kiến Huy, Otis', 110, 'T16', '2026-12-04', 'img/913214099_3381971305308605_1886253800984506248_n.jpg', '"Mang túi ba gang, bắt được ba chàng!" — Cô nàng cá tính bất ngờ rơi vào tình thế trớ trêu khi cùng lúc được ba chàng trai với ba tính cách hoàn toàn trái ngược theo đuổi. Hàng loạt màn chạm mặt oái oăm buộc cô phải đối diện với cảm xúc thật của bản thân.\n\nPhim hài – tình cảm Việt Nam trẻ trung, nhịp điệu vui tươi cùng dàn diễn viên quen mặt mang đến tiếng cười nhẹ nhàng sau giờ làm.', 'dang_chieu'),
+(13, 4, 'Wildwood: Lời Tiên Tri Của Khu Rừng', 'Travis Knight', 'Peyton Elizabeth Lee, Carey Mulligan, Mahershala Ali', 114, 'T13', '2026-12-04', 'img/939721891_1681653000668130_8806631720274888157_n.jpg', 'Khi cậu em trai bé bỏng bị một đàn quạ bí ẩn bắt vào khu rừng cấm Wildwood ngoài rìa thành phố Portland, cô bé Prue cùng cậu bạn cùng lớp Curtis dấn thân vào vùng đất phép thuật chưa từng có người lớn đặt chân tới.\n\nĐược thực hiện bằng kỹ thuật hoạt hình stop-motion thủ công tinh xảo của xưởng Laika, phim mang đến thế giới cổ tích vừa kỳ ảo, vừa giàu chiều sâu phiêu lưu.', 'dang_chieu'),
+(14, 2, 'Look Back: Liệu Ta Có Dám Nhìn Lại', 'Kiyotaka Oshiyama', 'Yuumi Kawai, Mizuki Yoshida', 95, 'T13', '2026-12-04', 'img/vietnam-look-back-teaser-poster-27x40inch20240922151047.jpg', 'Fujino – cô học sinh tiểu học tự tin vào tài vẽ truyện tranh – bất ngờ gặp đối thủ là Kyomoto, cô bạn hướng nội sở hữu nét vẽ thiên tài. Từ sự ganh đua ban đầu, cả hai trở thành đôi bạn tri kỷ cùng nhau sáng tác manga cho đến khi bi kịch ập đến.\n\nChuyển thể từ tác phẩm nổi tiếng của Tatsuki Fujimoto, bộ phim ngắn gọn nhưng lay động mạnh mẽ về đam mê nghệ thuật và tình bạn.', 'dang_chieu'),
+(15, 1, 'Túy Đao Độc Hành', 'Đang cập nhật', 'Tạ Miêu', 122, 'T18', '2026-12-04', 'img/916585151_1440407787754411_8835204531284872048_n.jpg', '"Thù sâu chưa trả, đại ân chưa đền" — vị đao khách mù mang danh Túy Đao đơn độc bước vào chốn giang hồ đầy cạm bẫy để truy tìm kẻ đã sát hại sư môn. Trên hành trình đó, anh phải bảo vệ một cô gái trẻ nắm giữ bí mật triều đình.\n\nPhim nổi bật với các pha đấu đao thực chiến mãn nhãn, góc quay chân thực và khí chất kiếm hiệp cổ điển đậm nét.', 'dang_chieu'),
+(16, 5, 'Mẹ Mìn: Giao Kèo Với Quỷ', 'Jack Carry On', 'Minh Hằng, Khương Lê, Rima Thanh Vy, Nhật Kim Anh, Đại Nghĩa', 109, 'T18', '2026-12-02', 'img/905985632_934312019617235_2326171768332217256_n.jpg', 'Lấy cảm hứng từ truyền thuyết dân gian về bóng ma "Mẹ Mìn" chuyên bắt cóc trẻ nhỏ, bộ phim theo chân một gia đình trẻ chuyển về vùng ngoại ô hẻo lánh và vô tình đánh thức lời nguyền từ bản giao kèo quỷ dữ năm xưa.\n\nSự góp mặt của Minh Hằng trong tạo hình ma mị cùng bối cảnh u tối, âm thanh rùng rợn tạo nên sức hút đặc biệt cho dòng phim kinh dị Việt.', 'dang_chieu'),
+(17, 4, 'Hexed: Thế Giới Phép Thuật', 'Josie Trinidad, Jason Hand', 'Đang cập nhật', 98, 'P', '2026-11-27', 'img/891808189_2630600577453377_269762799774855327_n.jpg', 'Từ hãng phim đứng sau Frozen và Zootopia: một cậu bé tuổi teen hậu đậu và người mẹ cầu toàn bất ngờ phát hiện phép thuật tiềm ẩn bên trong cậu. Cả hai bị cuốn vào thế giới kỳ ảo nơi phép thuật tự do phát triển, buộc hai mẹ con phải học cách thấu hiểu nhau để tìm đường về nhà.\n\nHình ảnh lung linh, giàu trí tưởng tượng và thông điệp gia đình gần gũi cho mọi lứa tuổi.', 'dang_chieu'),
+(18, 2, 'Người, Tựa Một Vì Sao', 'Michihito Fujii', 'Ryusei Yokohama, Suzu Hirose, Hokuto Matsumura', 118, 'T16', '2026-11-27', 'img/903900734_1903302223990488_2746448988691477355_n.jpg', '"15 năm yêu nhau, một đời lạc giữa những ngã rẽ của số phận." Kai và Akihisa gắn bó từ thời thanh xuân tại hòn đảo nhỏ vùng Setouchi, nhưng khoảng cách, định kiến và những biến cố trưởng thành dần đẩy họ về hai hướng khác nhau.\n\nChuyển thể từ tiểu thuyết đoạt giải của Yuu Nagira dưới bàn tay đạo diễn Michihito Fujii, phim chạm đến trái tim người xem bằng câu chuyện tình yêu chân thực đến xót xa.', 'dang_chieu'),
+(19, 5, 'Kumanthong: Quỷ Thắp Nhang', 'Đang cập nhật', 'Đang cập nhật', 104, 'T18', '2026-11-27', 'img/930413310_1670570037777393_147385266496976479_n.jpg', '"Thắp nhang hoặc toi mạng" — vì tuyệt vọng trong cuộc sống và công việc, một người phụ nữ tìm đến nghi lễ nuôi búp bê Kumanthong để cầu tài lộc. Ban đầu mọi ước nguyện đều thành hiện thực, nhưng khi quy tắc thắp nhang bị phá vỡ, ác quỷ bắt đầu đòi lại cái giá bằng máu.\n\nPhim khai thác sâu yếu tố bùa ngải Đông Nam Á, không khí ngột ngạt và nhiều phân đoạn kinh dị nặng đô.', 'dang_chieu'),
+(20, 6, 'You Can See Everything - Điểm Mù', 'Nathan Fielder, Lance Oppenheim', 'Đang cập nhật', 96, 'T16', '2026-11-27', 'img/920146622_1151697010594086_6845628907906431225_n.jpg', 'Bộ phim tài liệu – thử nghiệm độc đáo đến từ A24 theo chân những nhân vật tin rằng họ kiểm soát và nhìn thấu mọi góc cạnh trong cuộc sống hiện đại, nhưng lại hoàn toàn mù quáng trước những sự thật hiển nhiên ngay trước mắt.\n\nCách kể chuyện sắc sảo, hài hước đen và đầy suy ngẫm dành cho khán giả yêu thích điện ảnh tài liệu nghệ thuật.', 'dang_chieu'),
+(21, 1, 'Những Thảm Họa Phiêu Lưu Mới Của Cliff Booth', 'David Fincher', 'Brad Pitt', 132, 'T18', '2026-11-25', 'img/the-further-mis-adventures-of-cliff-booth-3_1795494454707.webp', 'Trở lại Hollywood thập niên 1970, gã diễn viên đóng thế lọc lõi Cliff Booth (Brad Pitt) nay kiêm luôn vai trò "người dọn dẹp" hậu trường cho các hãng phim lớn. Một hợp đồng tưởng chừng đơn giản lại kéo anh vào âm mưu thanh trừng đẫm máu của giới mafia điện ảnh.\n\nSự kết hợp giữa đạo diễn David Fincher và Brad Pitt mang đến bầu không khí gai góc, châm biếm và hành động dứt khoát.', 'dang_chieu'),
+(22, 3, 'Đấu Trường Sinh Tử: Bình Minh Ngày Chiêu Quân', 'Francis Lawrence', 'Joseph Zada, Whitney Peak, Mckenna Grace', 142, 'T16', '2026-11-20', 'img/904135329_1806606847721257_5880288954358696835_n.jpg', 'Lấy bối cảnh 24 năm trước hành trình của Katniss Everdeen, phần tiền truyện mở ra vào sáng ngày Lễ Chiêu Quân của kỳ Đấu Trường Sinh Tử lần thứ 50 — nơi số lượng vật tế bị nhân đôi. Chàng trai trẻ Haymitch Abernathy từ Quận 12 bị kéo vào đấu trường tàn khốc nhất lịch sử Panem.\n\nQuy mô hoành tráng, chuẩn định dạng IMAX với những màn sinh tồn nghẹt thở và chiều sâu tâm lý.', 'dang_chieu'),
+(23, 2, 'Trại Giam Hạnh Phúc', 'Trung Lùn', 'Tuấn Trần, Tiến Luật, Ma Ran Đô, La Thành, Hoàng Phi', 115, 'T16', '2026-11-20', 'img/861905411_1665625608259277_7977635870350551316_n.jpg', '"Mỗi người một án, cả đám một nhà" — tại một trại giam vùng quê yên bình, nhóm phạm nhân với đủ mọi hoàn cảnh oái oăm bất ngờ trở thành chỗ dựa tinh thần cho nhau dưới sự quản giáo nghiêm khắc nhưng ấm áp.\n\nQuy tụ dàn diễn viên hài – thực lực Tuấn Trần, Tiến Luật, Ma Ran Đô, phim mang đến vừa tiếng cười sảng khoái vừa những khoảng lặng xúc động về tình người và cơ hội làm lại cuộc đời.', 'dang_chieu'),
+(24, 4, 'Ma Mút Con Vượt Kỷ Băng Hà', 'Đang cập nhật', 'Đang cập nhật', 90, 'P', '2026-11-20', 'img/885360928_1151409064116202_9124060780336681978_n.jpg', 'Bị lạc khỏi đàn trong một trận bão tuyết lớn, chú voi ma mút con nhỏ bé phải tự mình vượt qua những cánh đồng băng giá và kết bạn cùng các loài thú hoang dã vui nhộn để tìm đường về với mẹ.\n\nHoạt hình rực rỡ sắc màu, ngập tràn âm nhạc sôi động và thông điệp yêu thương dành cho khán giả nhí cùng cả gia đình.', 'dang_chieu'),
+(25, 4, 'Kiến Lé Phiêu Lưu Ký', 'Đang cập nhật', 'Đang cập nhật', 88, 'P', '2026-11-20', 'img/893347149_1441018127514000_1669733682980596904_n.jpg', 'Từ thương hiệu Ong Nhí Phiêu Lưu Ký: chú kiến nhỏ hậu đậu nhưng tốt bụng bất ngờ bị cuốn vào nhiệm vụ giải cứu đàn kiến khỏi cơn hạn hán và sự truy đuổi của bầy bọ hung.\n\nTạo hình ngộ nghĩnh, tiết tấu vui tươi và nhiều tình huống hài hước nhẹ nhàng, thích hợp cho trẻ em và gia đình.', 'dang_chieu'),
+(26, 3, 'Dune: Hành Tinh Cát - Phần Hai (Chiếu lại)', 'Denis Villeneuve', 'Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem', 166, 'T16', '2026-11-18', 'img/480678425_2069160146845260_1495257514194683737_n.jpg', 'Suất chiếu lại đặc biệt siêu phẩm khoa học viễn tưởng của Denis Villeneuve: Paul Atreides hợp lực cùng Chani và người Fremen để trả thù những kẻ đã hủy diệt gia tộc mình, đồng thời đối mặt lựa chọn giữa tình yêu và số phận vũ trụ.\n\nNếu bạn từng bỏ lỡ trải nghiệm hình ảnh sa mạc Arrakis kỳ vĩ và âm thanh rung chuyển rạp chiếu, đây là cơ hội không thể bỏ qua.', 'dang_chieu'),
+(27, 2, 'Ebenezer Phép Màu Đêm Giáng Sinh', 'Ti West', 'Johnny Depp, Andrea Riseborough', 114, 'T13', '2026-11-13', 'img/861854281_1428592139475193_3975946591028770448_n.jpg', 'Johnny Depp hóa thân thành lão thương gia keo kiệt Ebenezer Scrooge sống cô độc tại London thế kỷ 19. Vào đêm Giáng Sinh lạnh giá, ba hồn ma Quá Khứ, Hiện Tại và Tương Lai lần lượt xuất hiện để soi chiếu cuộc đời ông.\n\nTác phẩm kết hợp nét u tối ma mị của đạo diễn Ti West với thông điệp nhân văn kinh điển về sự thức tỉnh và lòng trắc ẩn.', 'dang_chieu'),
+(28, 3, 'Godzilla Trừ Không', 'Takashi Yamazaki', 'Ryunosuke Kamiki, Minami Hamabe', 125, 'T16', '2026-11-06', 'img/godzilla-minus-zero-3_1789024056336.jpg', 'Phần tiếp theo của hiện tượng toàn cầu Godzilla Minus One: khi nước Nhật vừa gượng dậy sau thảm họa đầu tiên, một mối đe dọa quái vật khổng lồ mới trỗi dậy từ lòng đại dương, đẩy con người vào cuộc chiến sinh tồn không cân sức.\n\nKỹ xảo chân thực, quy mô tàn phá choáng ngợp cùng câu chuyện cảm động về nghị lực con người.', 'dang_chieu'),
+(29, 1, 'Ramayana: Khởi Nguồn Một Huyền Thoại', 'Nitesh Tiwari', 'Ranbir Kapoor, Sai Pallavi, Yash', 150, 'T13', '2026-11-06', 'img/887228223_2227754671422812_534803098330863933_n.jpg', 'Bom tấn sử thi hoành tráng bậc nhất điện ảnh Ấn Độ chuyển thể từ thiên anh hùng ca Ramayana. Phim kể về hành trình lưu đày của hoàng tử Rama và cuộc chiến vĩ đại chống lại quỷ vương Ravana để giải cứu công chúa Sita.\n\nĐầu tư kỹ xảo quy mô lớn, phục trang lộng lẫy cùng những trận đại chiến mãn nhãn, có cả bản lồng tiếng và phụ đề.', 'dang_chieu'),
+(30, 2, 'Chị Chị Em Em 3', 'Nguyễn Hữu Hoàng', 'Steven Nguyễn, Kỳ Duyên', 120, 'T18', '2026-10-30', 'img/images (1).jpg', '"Với tôi, em là một đồng minh nguy hiểm." Phần ba của thương hiệu tâm lý – giật gân Việt đưa khán giả vào thế giới hào nhoáng nhưng đầy toan tính của giới thượng lưu, nơi những mối quan hệ hợp tác che giấu âm mưu phản bội và trả thù.\n\nPhim cuốn hút nhờ kịch bản nhiều lớp mặt nạ, nhịp điệu căng thẳng và màn kết hợp mới mẻ giữa Kỳ Duyên và Steven Nguyễn.', 'dang_chieu');
 
--- ----------------------------------------------------------------------------
--- 3. NẠP DỮ LIỆU SỰ KIỆN (su_kien) - ĐỦ 32 DÒNG (>= 30 DÒNG)
--- Phủ 4 danh mục (1, 2, 3, 4).
--- Có sự kiện chứa dấu nháy đơn ' (Sự kiện ID 4: "Workshop IT: Khám phá 'GenAI'...")
--- Có sự kiện hết vé (Sự kiện ID 10: Giải chạy Marathon, ton_kho = 0)
--- ----------------------------------------------------------------------------
-INSERT INTO su_kien (id, danh_muc_id, ten, gia, ton_kho, dia_diem, thoi_gian, diem_ren_luyen, dien_gia, anh, mo_ta_ngan, mo_ta_chi_tiet, video, ngay_tao) VALUES
-(1, 1, 'Workshop: Ứng Dụng AI Để Nâng Cao Hiệu Quả Công Việc', 0, 150, 'Hội trường A1, ĐH Sư Phạm', '2026-10-25 18:00:00', 5, 'TS. Lê Công Khanh - Trưởng Lab Trí tuệ Nhân tạo ĐHĐN', 'images/AI.jpg', 'Khám phá các công cụ Trí tuệ Nhân tạo thế hệ mới (LLM, Prompt Engineering) ứng dụng thực tế trong học tập.', 'Chương trình hội thảo học thuật chuyên đề lớn nhất học kỳ do Khoa Toán - Tin phối hợp tổ chức.', 'https://www.youtube-nocookie.com/embed/stybt5KMIh8', '2026-10-01 08:00:00'),
+INSERT INTO phim_the_loai (phim_id, the_loai_id) VALUES
+(1, 5),
+(2, 2),
+(3, 1),
+(4, 2),
+(5, 1),
+(6, 5),
+(7, 2),
+(8, 3),
+(9, 4),
+(10, 4),
+(11, 5),
+(12, 2),
+(13, 4),
+(14, 2),
+(15, 1),
+(16, 5),
+(17, 4),
+(18, 2),
+(19, 5),
+(20, 6),
+(21, 1),
+(22, 3),
+(23, 2),
+(24, 4),
+(25, 4),
+(26, 3),
+(27, 2),
+(28, 3),
+(29, 1),
+(30, 2);
 
-(2, 2, 'Hội Thảo: Gen Z Chuyện Chọn Nghề & Phát Triển Kỹ Năng', 0, 200, 'Hội trường A, Khu Hiệu bộ ĐHSP', '2026-10-26 08:30:00', 4, 'Bà Trần Minh Tâm - Giám đốc Nhân sự FPT Đà Nẵng', 'images/nghe.jpg', 'Định hướng lộ trình sự nghiệp vững chắc, cách xây dựng thương hiệu cá nhân và chuẩn bị hồ sơ ứng tuyển.', 'Tọa đàm thân mật mang lại góc nhìn thực tế từ các nhà tuyển dụng hàng đầu miền Trung.', 'https://www.youtube-nocookie.com/embed/ekWsKOK_mo0', '2026-10-02 09:00:00'),
+-- 3. Tài khoản thử (Mật khẩu: matkhau123)
+INSERT INTO nguoi_dung (id, email, ho_ten, mat_khau, vai_tro, so_dien_thoai) VALUES
+(1, 'admin@cinemini.vn', 'Quản lý Rạp CineMini', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'quan_tri', '0905123456'),
+(2, 'soatve@cinemini.vn', 'Nhân viên Soát vé Cửa 1', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'nhan_vien_soat_ve', '0905999888'),
+(3, 'lan@cinemini.vn', 'Nguyễn Thị Lan', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'khach_hang', '0912345678'),
+(4, 'an@cinemini.vn', 'Trần Văn An', '$2y$10$6RSEuRESwpYOryF5Q9CEBuqDp5cGrPsEz/hD2avXNTvVPqPzV0iQm', 'khach_hang', '0934567890');
 
-(3, 3, 'Đêm Nhạc Hội "Giai Điệu Sinh Viên" Sắc Màu Tuổi Trẻ', 50000, 300, 'Quảng trường Trung tâm ĐHSP', '2026-10-30 19:00:00', 5, 'Ca sĩ khách mời & Đội Văn nghệ Xung kích UED', 'images/photo-1470225620780-dba8ba36b745_7_11zon.png', 'Bữa tiệc âm nhạc và ánh sáng bùng nổ chào đón tân sinh viên với sự góp mặt của nhiều nghệ sĩ trẻ.', 'Sự kiện âm nhạc quy mô lớn quy tụ hàng ngàn sinh viên Đại học Sư phạm và các trường thành viên ĐHĐN.', '', '2026-10-03 10:00:00'),
+-- 4. Phòng chiếu & Hạng vé & Sơ đồ 140 ghế
+INSERT INTO phong_chieu (id, ten, so_hang, so_cot, mo_ta) VALUES
+(1, 'Phòng Chiếu 01 (Standard 80 ghế)', 8, 10, 'Màn hình 4K Laser, âm thanh Dolby 7.1'),
+(2, 'Phòng Chiếu 02 (Boutique 60 ghế)', 6, 10, 'Phòng chiếu ấm cúng chuyên phim nghệ thuật & indie');
 
-(4, 1, 'Workshop IT: Khám phá \'GenAI\' và Kỷ Nguyên Lập Trình Mới', 20000, 120, 'Phòng máy thực hành C204, Khoa Toán - Tin', '2026-11-02 14:00:00', 4, 'Kỹ sư cao cấp Nguyễn Văn Bảo - Google Developer Group', 'images/AI.jpg', 'Thực hành tương tác trực tiếp với các mô hình ngôn ngữ lớn, tối ưu hóa code và kiểm thử tự động.', 'Hội thảo chuyên sâu có tên chứa dấu nháy đơn để kiểm tra an toàn xử lý chuỗi SQL prepared statements.', '', '2026-10-04 11:00:00'),
+INSERT INTO hang_ve (id, ten, ma_mau, gia_phu_thu, mo_ta) VALUES
+(1, 'Ghế Thường', '#0284c7', 0, 'Ghế tiêu chuẩn'),
+(2, 'Ghế VIP', '#d97706', 20000, 'Khu vực trung tâm tầm nhìn đẹp nhất'),
+(3, 'Ghế Đôi (Sweetbox)', '#dc2626', 40000, 'Hàng ghế cuối riêng tư');
 
-(5, 4, 'Giải Bóng Đá Nam Sinh Viên UED Cup 2026', 0, 80, 'Sân Vận động Trường Đại học Sư phạm', '2026-11-05 07:30:00', 6, 'Ban Thể thao Đoàn trường ĐHSP', 'images/photo-1574629810360-7efbbe195018_20_11zon.png', 'Giải bóng đá truyền thống thường niên tranh cúp vô địch giữa các liên chi đoàn toàn trường.', 'Giải đấu quy tụ 16 đội bóng xuất sắc nhất đại diện cho các khoa viện trong toàn trường tranh tài.', '', '2026-10-05 13:00:00'),
+INSERT INTO ghe (id, phong_chieu_id, hang_ve_id, hang_chu, so_cot, ma_ghe) VALUES
+(1, 1, 1, 'A', 1, 'A1'),
+(2, 1, 1, 'A', 2, 'A2'),
+(3, 1, 1, 'A', 3, 'A3'),
+(4, 1, 1, 'A', 4, 'A4'),
+(5, 1, 1, 'A', 5, 'A5'),
+(6, 1, 1, 'A', 6, 'A6'),
+(7, 1, 1, 'A', 7, 'A7'),
+(8, 1, 1, 'A', 8, 'A8'),
+(9, 1, 1, 'A', 9, 'A9'),
+(10, 1, 1, 'A', 10, 'A10'),
+(11, 1, 1, 'B', 1, 'B1'),
+(12, 1, 1, 'B', 2, 'B2'),
+(13, 1, 1, 'B', 3, 'B3'),
+(14, 1, 1, 'B', 4, 'B4'),
+(15, 1, 1, 'B', 5, 'B5'),
+(16, 1, 1, 'B', 6, 'B6'),
+(17, 1, 1, 'B', 7, 'B7'),
+(18, 1, 1, 'B', 8, 'B8'),
+(19, 1, 1, 'B', 9, 'B9'),
+(20, 1, 1, 'B', 10, 'B10'),
+(21, 1, 1, 'C', 1, 'C1'),
+(22, 1, 1, 'C', 2, 'C2'),
+(23, 1, 1, 'C', 3, 'C3'),
+(24, 1, 1, 'C', 4, 'C4'),
+(25, 1, 1, 'C', 5, 'C5'),
+(26, 1, 1, 'C', 6, 'C6'),
+(27, 1, 1, 'C', 7, 'C7'),
+(28, 1, 1, 'C', 8, 'C8'),
+(29, 1, 1, 'C', 9, 'C9'),
+(30, 1, 1, 'C', 10, 'C10'),
+(31, 1, 1, 'D', 1, 'D1'),
+(32, 1, 1, 'D', 2, 'D2'),
+(33, 1, 1, 'D', 3, 'D3'),
+(34, 1, 1, 'D', 4, 'D4'),
+(35, 1, 1, 'D', 5, 'D5'),
+(36, 1, 1, 'D', 6, 'D6'),
+(37, 1, 1, 'D', 7, 'D7'),
+(38, 1, 1, 'D', 8, 'D8'),
+(39, 1, 1, 'D', 9, 'D9'),
+(40, 1, 1, 'D', 10, 'D10'),
+(41, 1, 2, 'E', 1, 'E1'),
+(42, 1, 2, 'E', 2, 'E2'),
+(43, 1, 2, 'E', 3, 'E3'),
+(44, 1, 2, 'E', 4, 'E4'),
+(45, 1, 2, 'E', 5, 'E5'),
+(46, 1, 2, 'E', 6, 'E6'),
+(47, 1, 2, 'E', 7, 'E7'),
+(48, 1, 2, 'E', 8, 'E8'),
+(49, 1, 2, 'E', 9, 'E9'),
+(50, 1, 2, 'E', 10, 'E10'),
+(51, 1, 2, 'F', 1, 'F1'),
+(52, 1, 2, 'F', 2, 'F2'),
+(53, 1, 2, 'F', 3, 'F3'),
+(54, 1, 2, 'F', 4, 'F4'),
+(55, 1, 2, 'F', 5, 'F5'),
+(56, 1, 2, 'F', 6, 'F6'),
+(57, 1, 2, 'F', 7, 'F7'),
+(58, 1, 2, 'F', 8, 'F8'),
+(59, 1, 2, 'F', 9, 'F9'),
+(60, 1, 2, 'F', 10, 'F10'),
+(61, 1, 2, 'G', 1, 'G1'),
+(62, 1, 2, 'G', 2, 'G2'),
+(63, 1, 2, 'G', 3, 'G3'),
+(64, 1, 2, 'G', 4, 'G4'),
+(65, 1, 2, 'G', 5, 'G5'),
+(66, 1, 2, 'G', 6, 'G6'),
+(67, 1, 2, 'G', 7, 'G7'),
+(68, 1, 2, 'G', 8, 'G8'),
+(69, 1, 2, 'G', 9, 'G9'),
+(70, 1, 2, 'G', 10, 'G10'),
+(71, 1, 3, 'H', 1, 'H1'),
+(72, 1, 3, 'H', 2, 'H2'),
+(73, 1, 3, 'H', 3, 'H3'),
+(74, 1, 3, 'H', 4, 'H4'),
+(75, 1, 3, 'H', 5, 'H5'),
+(76, 1, 3, 'H', 6, 'H6'),
+(77, 1, 3, 'H', 7, 'H7'),
+(78, 1, 3, 'H', 8, 'H8'),
+(79, 1, 3, 'H', 9, 'H9'),
+(80, 1, 3, 'H', 10, 'H10'),
+(81, 2, 1, 'A', 1, 'A1'),
+(82, 2, 1, 'A', 2, 'A2'),
+(83, 2, 1, 'A', 3, 'A3'),
+(84, 2, 1, 'A', 4, 'A4'),
+(85, 2, 1, 'A', 5, 'A5'),
+(86, 2, 1, 'A', 6, 'A6'),
+(87, 2, 1, 'A', 7, 'A7'),
+(88, 2, 1, 'A', 8, 'A8'),
+(89, 2, 1, 'A', 9, 'A9'),
+(90, 2, 1, 'A', 10, 'A10'),
+(91, 2, 1, 'B', 1, 'B1'),
+(92, 2, 1, 'B', 2, 'B2'),
+(93, 2, 1, 'B', 3, 'B3'),
+(94, 2, 1, 'B', 4, 'B4'),
+(95, 2, 1, 'B', 5, 'B5'),
+(96, 2, 1, 'B', 6, 'B6'),
+(97, 2, 1, 'B', 7, 'B7'),
+(98, 2, 1, 'B', 8, 'B8'),
+(99, 2, 1, 'B', 9, 'B9'),
+(100, 2, 1, 'B', 10, 'B10'),
+(101, 2, 1, 'C', 1, 'C1'),
+(102, 2, 1, 'C', 2, 'C2'),
+(103, 2, 1, 'C', 3, 'C3'),
+(104, 2, 1, 'C', 4, 'C4'),
+(105, 2, 1, 'C', 5, 'C5'),
+(106, 2, 1, 'C', 6, 'C6'),
+(107, 2, 1, 'C', 7, 'C7'),
+(108, 2, 1, 'C', 8, 'C8'),
+(109, 2, 1, 'C', 9, 'C9'),
+(110, 2, 1, 'C', 10, 'C10'),
+(111, 2, 2, 'D', 1, 'D1'),
+(112, 2, 2, 'D', 2, 'D2'),
+(113, 2, 2, 'D', 3, 'D3'),
+(114, 2, 2, 'D', 4, 'D4'),
+(115, 2, 2, 'D', 5, 'D5'),
+(116, 2, 2, 'D', 6, 'D6'),
+(117, 2, 2, 'D', 7, 'D7'),
+(118, 2, 2, 'D', 8, 'D8'),
+(119, 2, 2, 'D', 9, 'D9'),
+(120, 2, 2, 'D', 10, 'D10'),
+(121, 2, 2, 'E', 1, 'E1'),
+(122, 2, 2, 'E', 2, 'E2'),
+(123, 2, 2, 'E', 3, 'E3'),
+(124, 2, 2, 'E', 4, 'E4'),
+(125, 2, 2, 'E', 5, 'E5'),
+(126, 2, 2, 'E', 6, 'E6'),
+(127, 2, 2, 'E', 7, 'E7'),
+(128, 2, 2, 'E', 8, 'E8'),
+(129, 2, 2, 'E', 9, 'E9'),
+(130, 2, 2, 'E', 10, 'E10'),
+(131, 2, 2, 'F', 1, 'F1'),
+(132, 2, 2, 'F', 2, 'F2'),
+(133, 2, 2, 'F', 3, 'F3'),
+(134, 2, 2, 'F', 4, 'F4'),
+(135, 2, 2, 'F', 5, 'F5'),
+(136, 2, 2, 'F', 6, 'F6'),
+(137, 2, 2, 'F', 7, 'F7'),
+(138, 2, 2, 'F', 8, 'F8'),
+(139, 2, 2, 'F', 9, 'F9'),
+(140, 2, 2, 'F', 10, 'F10');
 
-(6, 3, 'Lễ Hội Văn Hóa Quốc Tế: Giao Lưu & Kết Nối Không Biên Giới', 30000, 150, 'Sân đa năng khu A, ĐH Sư Phạm', '2026-11-10 15:00:00', 5, 'Lưu học sinh Lào, sinh viên quốc tế & Đoàn trường', 'images/photo-1511578314322-379afb476865_12_11zon.png', 'Trải nghiệm không gian văn hóa đa dạng, ẩm thực đường phố và các trang phục truyền thống độc đáo.', 'Sự kiện mang đến cơ hội giao lưu quốc tế sâu sắc giữa sinh viên Việt Nam và sinh viên các nước.', '', '2026-10-06 14:00:00'),
+-- 5. Suất chiếu mẫu (từ ngày hiện tại trở đi)
+INSERT INTO suat_chieu (id, phim_id, phong_chieu_id, bat_dau, ket_thuc, gia_co_ban, trang_thai) VALUES
+(1, 1, 1, '2026-12-12 18:15:00', '2026-12-12 20:15:00', 55000, 'dang_mo'),
+(2, 1, 1, '2026-12-12 20:30:00', '2026-12-12 22:30:00', 60000, 'dang_mo'),
+(3, 2, 2, '2026-12-13 19:00:00', '2026-12-13 21:00:00', 50000, 'dang_mo'),
+(4, 3, 1, '2026-12-13 19:30:00', '2026-12-13 21:30:00', 65000, 'dang_mo'),
+(5, 4, 2, '2026-12-14 17:30:00', '2026-12-14 19:25:00', 45000, 'dang_mo'),
+(6, 5, 1, '2026-12-14 21:00:00', '2026-12-14 22:50:00', 60000, 'dang_mo'),
+(7, 6, 2, '2026-12-15 19:00:00', '2026-12-15 20:45:00', 55000, 'dang_mo'),
+(8, 8, 1, '2026-12-16 15:00:00', '2026-12-16 17:15:00', 45000, 'dang_mo');
 
-(7, 1, 'Cuộc Thi Olympic Tin Học Sinh Viên UED 2026', 0, 100, 'Trung tâm Khảo thí & Thực hành Tin học', '2026-11-12 08:00:00', 8, 'Hội đồng Khoa học Khoa Toán - Tin', 'images/photo-1517694712202-14dd9538aa97_13_11zon.png', 'Sân chơi trí tuệ đỉnh cao về thuật toán, lập trình thi đấu và cấu trúc dữ liệu cho sinh viên yêu CNTT.', 'Cuộc thi nhằm tuyển chọn đội tuyển xuất sắc đại diện trường tham dự Olympic Tin học Sinh viên Toàn quốc.', '', '2026-10-07 15:00:00'),
+-- 6. Đơn vé & Vé QR mẫu
+INSERT INTO don_ve (id, nguoi_dung_id, suat_chieu_id, ma_don, tong_tien, phuong_thuc, trang_thai, ngay_dat) VALUES
+(1, 3, 1, 'CM-20261208-001', 150000, 'gia_lap_online', 'da_thanh_toan', '2026-12-08 09:30:00'),
+(2, 4, 1, 'CM-20261208-002', 110000, 'tai_quay', 'da_thanh_toan', '2026-12-08 10:15:00'),
+(3, 3, 3, 'CM-20261208-003', 140000, 'gia_lap_online', 'da_thanh_toan', '2026-12-08 11:00:00');
 
-(8, 2, 'Ngày Hội Tuyển Dụng & Phỏng Vấn Thử Việc 2026', 0, 250, 'Hội trường B1, Trường ĐHSP', '2026-11-15 08:00:00', 5, 'Hơn 20 doanh nghiệp và tập đoàn công nghệ giáo dục', 'images/photo-1521737711867-e3b97375f902_15_11zon.png', 'Cơ hội tiếp cận hơn 500 vị trí tuyển dụng thực tập sinh và nhân viên chính thức ngay tại trường.', 'Sinh viên được tham gia các buổi phỏng vấn thử việc mô phỏng, nhận phản hồi trực tiếp từ chuyên gia HR.', '', '2026-10-08 16:00:00'),
+INSERT INTO ve (id, don_ve_id, suat_chieu_id, ghe_id, nguoi_dung_id, ma_ve, gia_ve, da_soat_luc, nguoi_soat_id) VALUES
+(1, 1, 1, 45, 3, 'a1b2c3d4e5f60718293a4b5c6d7e8f90', 75000, NULL, NULL),
+(2, 1, 1, 46, 3, 'b2c3d4e5f60718293a4b5c6d7e8f90a1', 75000, '2026-12-08 18:05:00', 2),
+(3, 2, 1, 23, 4, 'c3d4e5f60718293a4b5c6d7e8f90a1b2', 55000, NULL, NULL),
+(4, 2, 1, 24, 4, 'd4e5f60718293a4b5c6d7e8f90a1b2c3', 55000, NULL, NULL),
+(5, 3, 3, 115, 3, 'e5f60718293a4b5c6d7e8f90a1b2c3d4', 70000, NULL, NULL),
+(6, 3, 3, 116, 3, 'f60718293a4b5c6d7e8f90a1b2c3d4e5', 70000, NULL, NULL);
 
-(9, 4, 'Giải Cầu Lông Đôi Nam Nữ Cán Bộ & Sinh Viên', 0, 60, 'Nhà Thi đấu Thể thao Đa năng', '2026-11-18 08:30:00', 4, 'Công đoàn & Hội Sinh viên ĐHSP', 'images/photo-1626224583764-f87db24ac4ea_23_11zon.png', 'Giao lưu thể thao nâng cao sức khỏe và tinh thần đoàn kết giữa thầy cô và các bạn sinh viên.', 'Giải đấu tổ chức chào mừng Ngày Nhà giáo Việt Nam 20/11 với nhiều phần thưởng hấp dẫn.', '', '2026-10-09 09:00:00'),
-
-(10, 4, 'Giải Chạy Marathon Sinh Viên \'Vững Bước Tương Lai\'', 0, 0, 'Cung đường ven biển Nguyễn Tất Thành, Đà Nẵng', '2026-11-20 06:00:00', 6, 'Ban Phong trào Hội Sinh viên UED', 'images/photo-1452626038306-9aae5e071dd3_4_11zon.png', 'Cự ly chạy 5km và 10km dọc cung đường biển tuyệt đẹp, rèn luyện ý chí và lối sống lành mạnh.', 'Sự kiện đã hết sạch vé đăng ký (tồn kho = 0) phục vụ kiểm thử tính năng thông báo hết vé và chặn đặt hàng.', '', '2026-10-10 10:00:00'),
-
-(11, 1, 'Tọa Đàm Khoa Học: Xu Hướng Điện Toán Đám Mây & DevOps', 0, 90, 'Phòng Hội thảo Tầng 3 Thư viện', '2026-11-22 09:00:00', 5, 'Chuyên gia giải pháp AWS và Cloud Architect', 'images/AI.jpg', 'Tìm hiểu kiến trúc Cloud Native, quy trình CI/CD hiện đại và lộ trình trở thành kỹ sư DevOps.', 'Chương trình cung cấp kiến thức thực tế về hạ tầng đám mây và chứng chỉ quốc tế cần thiết cho sinh viên.', '', '2026-10-11 11:00:00'),
-
-(12, 3, 'Hội Thi Kịch Nói Sinh Viên: \'Nắng Sân Trường\'', 25000, 180, 'Hội trường lớn Khu A ĐHSP', '2026-11-25 19:30:00', 5, 'Các CLB Nghệ thuật & Đoàn trường', 'images/photo-1460723237483-7a6dc9d0b212_6_11zon.png', 'Những vở kịch sân khấu hóa sinh động phản ánh đời sống học đường, tình thầy trò và lý tưởng tuổi trẻ.', 'Hội thi truyền cảm hứng nghệ thuật sâu sắc với sự dàn dựng công phu từ các đội thi sinh viên.', '', '2026-10-12 14:00:00'),
-
-(13, 2, 'Workshop: Xây Dựng Profile LinkedIn & CV Chuẩn Quốc Tế', 0, 110, 'Phòng Hội thảo Chuyên đề B2', '2026-11-28 14:30:00', 4, 'Chuyên gia Headhunter & Career Coach', 'images/photo-1586281380349-632531db7ed4_22_11zon.png', 'Kỹ thuật tối ưu hóa hồ sơ trực tuyến, thu hút nhà tuyển dụng toàn cầu và tạo ấn tượng ban đầu.', 'Sinh viên được chỉnh sửa hồ sơ trực tiếp tại chỗ và hướng dẫn cách xây dựng mạng lưới nghề nghiệp.', '', '2026-10-13 15:00:00'),
-
-(14, 1, 'Hội Thảo: An Toàn Thông Tin & Phòng Chống Tấn Công Mạng', 0, 130, 'Hội trường C1 Khoa Toán - Tin', '2026-12-01 08:30:00', 5, 'Kỹ sư An ninh mạng Viettel Cyber Security', 'images/photo-1563986768609-322da13575f3_19_11zon.png', 'Nhận diện các hình thức tấn công lừa đảo trực tuyến (Phishing, Ransomware) và cách phòng thủ an toàn.', 'Nâng cao ý thức an ninh số cho cán bộ, sinh viên trong bối cảnh chuyển đổi số toàn diện.', '', '2026-10-14 08:30:00'),
-
-(15, 3, 'Triển Lãm Mỹ Thuật & Nhiếp Ảnh Sinh Viên Sư Phạm', 0, 200, 'Sảnh Nhà Đa năng Tầng 1', '2026-12-05 09:00:00', 4, 'Khoa Sư phạm Nghệ thuật', 'images/photo-1579783900882-c0d3dad7b119_21_11zon.png', 'Trưng bày hơn 100 tác phẩm tranh sơn dầu, màu nước và ảnh nghệ thuật của sinh viên các khóa.', 'Không gian thưởng lãm nghệ thuật tao nhã, giới thiệu tài năng sáng tạo của sinh viên ĐHSP.', '', '2026-10-15 09:00:00'),
-
-(16, 4, 'Hội Thao Thể Dục Cổ Động (Cheerleading) Sắc Màu 2026', 15000, 140, 'Nhà Thi đấu Đa năng ĐHSP', '2026-12-08 18:30:00', 5, 'Liên chi đoàn các Khoa', 'images/photo-1518611012118-696072aa579a_14_11zon.png', 'Những màn trình diễn sôi động, nhào lộn kỹ thuật cao và vũ điệu cổ động đầy nhiệt huyết.', 'Đem lại bầu không khí trẻ trung, năng động và tinh thần thể thao đồng đội gắn kết.', '', '2026-10-16 10:00:00'),
-
-(17, 1, 'Hội Thảo: Blockchain & Tương Lai Nền Kinh Tế Số', 0, 85, 'Hội trường Tòa nhà Thông tin', '2026-12-10 14:00:00', 4, 'TS. Đặng Thanh Tùng - Viện Nghiên cứu Đổi mới Sáng tạo', 'images/AI.jpg', 'Tìm hiểu cơ chế đồng thuận, hợp đồng thông minh (Smart Contract) và các ứng dụng thực tế của Web3.', 'Cái nhìn khoa học và bài bản về công nghệ chuỗi khối, phân biệt giá trị công nghệ và đầu tư.', '', '2026-10-17 11:00:00'),
-
-(18, 2, 'Talkshow: Kỹ Năng Giao Tiếp & Giải Quyết Xung Đột Nơi Công Sở', 0, 160, 'Hội trường B3 ĐHSP', '2026-12-12 09:00:00', 4, 'ThS. Nguyễn Hoàng Nam - Giám đốc Đào tạo VNG Corporation', 'images/nghe.jpg', 'Bí quyết lắng nghe chủ động, thấu cảm và ứng xử khéo léo trong môi trường làm việc đa văn hóa.', 'Trang bị hành trang tâm lý vững vàng cho sinh viên năm cuối chuẩn bị bước chân vào doanh nghiệp.', '', '2026-10-18 14:00:00'),
-
-(19, 3, 'Giao Lưu Âm Nhạc Acoustic: \'Góc Phố Dịu Êm\'', 10000, 95, 'Không gian Cà phê Sinh viên Nhà Thư viện', '2026-12-15 19:00:00', 3, 'CLB Guitar & Âm nhạc Mộc UED', 'images/photo-1510915361894-db8b60106cb1_11_11zon.png', 'Không gian âm nhạc mộc mạc, ấm áp nơi sinh viên cùng sẻ chia những giai điệu yêu thích cuối tuần.', 'Buổi biểu diễn ấm cúng kết nối những tâm hồn yêu âm nhạc acoustic mộc mạc.', '', '2026-10-19 16:00:00'),
-
-(20, 4, 'Giải Bóng Bàn Đơn Nam & Đơn Nữ Toàn Trường', 0, 50, 'Câu lạc bộ Thể thao Nhà H', '2026-12-18 08:00:00', 4, 'Bộ môn Giáo dục Thể chất', 'images/photo-1534158914592-062992fbe900_18_11zon.png', 'Các trận so tài bóng bàn kịch tính với tốc độ phản xạ và kỹ thuật xoáy đỉnh cao của sinh viên.', 'Tạo sân chơi lành mạnh, nâng cao thể lực và phong trào rèn luyện thân thể theo gương Bác Hồ.', '', '2026-10-20 08:00:00'),
-
-(21, 1, 'Cuộc Thi Sáng Tạo Robot Mini & Xe Tự Hành 2026', 0, 70, 'Sân trước Trung tâm Công nghệ', '2026-12-20 08:30:00', 6, 'CLB Sáng tạo Trẻ & Khoa Vật lý', 'images/photo-1485827404703-89b55fcc595e_8_11zon.png', 'Đường đua xe tự hành tránh vật cản và robot thông minh vượt sa bàn do chính sinh viên chế tạo.', 'Khuyến khích đam mê chế tạo phần cứng, lập trình nhúng và ứng dụng IoT vào đời sống.', '', '2026-10-21 09:00:00'),
-
-(22, 2, 'Diễn Đàn Khởi Nghiệp Sinh Viên: \'Từ Ý Tưởng Đến Thực Tế\'', 0, 140, 'Hội trường Trung tâm ĐH Sư Phạm', '2026-12-22 14:00:00', 5, 'Các Nhà đầu tư Thiên thần & Cựu Sinh viên Thành đạt', 'images/photo-1559136555-9303baea8ebd_3_11zon.png', 'Học hỏi kinh nghiệm gọi vốn, xây dựng mô hình kinh doanh tinh gọn và vượt qua thất bại bước đầu.', 'Nơi các bạn trẻ trình bày dự án khởi nghiệp sáng tạo trước hội đồng chuyên gia tư vấn.', '', '2026-10-22 10:00:00'),
-
-(23, 3, 'Đêm Thơ Nhạc: \'Hương Sắc Mùa Thu Đà Nẵng\'', 0, 120, 'Hội trường Văn hóa Nhà D', '2026-12-24 19:30:00', 4, 'Khoa Ngữ văn & Hội Nhà văn TP. Đà Nẵng', 'images/photo-1507676184212-d03ab07a01bf_10_11zon.png', 'Lắng đọng cùng những vần thơ trữ tình và ca khúc bất hủ về thành phố biển Đà Nẵng mến yêu.', 'Đêm nghệ thuật tôn vinh vẻ đẹp văn học và bồi dưỡng tâm hồn yêu cái đẹp cho sinh viên sư phạm.', '', '2026-10-23 11:00:00'),
-
-(24, 4, 'Giải Bóng Rổ 3x3 Sinh Viên Các Trường Đại Học', 20000, 90, 'Sân bóng rổ ngoài trời ĐHSP', '2026-12-26 16:00:00', 5, 'CLB Bóng rổ Sư Phạm UED', 'images/photo-1546519638-68e109498ffc_2_11zon.png', 'Tranh tài kịch tính thể thức 3 đấu 3 với lối chơi tốc độ, ném 3 điểm chuẩn xác và tinh thần nhiệt huyết.', 'Thu hút đông đảo sinh viên các trường đại học thành viên trên địa bàn thành phố Đà Nẵng tham gia.', '', '2026-10-24 15:00:00'),
-
-(25, 1, 'Hội Thảo: Xử Lý Dữ Liệu Lớn Với Apache Spark & Python', 0, 65, 'Phòng Lab Data Science Tầng 4', '2026-12-28 09:00:00', 5, 'TS. Hoàng Minh Trí - Chuyên gia Big Data', 'images/AI.jpg', 'Thực hành kiến trúc tính toán phân tán, xử lý dữ liệu quy mô lớn và xây dựng đường ống phân tích.', 'Buổi học nâng cao dành cho sinh viên ngành Công nghệ thông tin và Toán ứng dụng.', '', '2026-10-25 16:00:00'),
-
-(26, 2, 'Buổi Gặp Gỡ Doanh Nghiệp Nhật Bản: Cơ Hội Thực Tập Tại Tokyo', 0, 110, 'Hội trường Giao lưu Quốc tế', '2026-12-30 09:30:00', 5, 'Đoàn Hiệp hội Doanh nghiệp IT Fukuoka & Tokyo', 'images/nghe.jpg', 'Chương trình thực tập hưởng lương 6 tháng tại Nhật Bản dành cho sinh viên có tiếng Nhật hoặc kỹ năng IT tốt.', 'Cầu nối đưa sinh viên vươn ra môi trường làm việc quốc tế chuyên nghiệp và văn minh.', '', '2026-10-26 17:00:00'),
-
-(27, 3, 'Lễ Vinh Danh & Trao Giải Cuộc Thi Sáng Tác Video \'UED Trong Tôi\'', 0, 180, 'Hội trường A Khu Hành chính', '2027-01-05 18:30:00', 5, 'Ban Tuyên giáo Đoàn trường', 'images/photo-1485846234645-a62644f84728_9_11zon.png', 'Chiếu và trao giải cho các thước phim ngắn, phóng sự ảnh xuất sắc về thầy cô và mái trường Sư phạm.', 'Tôn vinh những góc nhìn nghệ thuật tươi mới và tình cảm gắn bó của sinh viên với nhà trường.', '', '2026-10-27 08:00:00'),
-
-(28, 4, 'Giải Cờ Vua & Cờ Tướng Sinh Viên Tranh Cúp Trí Tuệ', 0, 75, 'Hội trường Câu lạc bộ Trí tuệ Nhà B', '2027-01-08 08:00:00', 4, 'Liên đoàn Cờ TP. Đà Nẵng & ĐHSP', 'images/photo-1529699211952-734e80c4d42b_17_11zon.png', 'Những thế cờ cân não, chiến thuật biến ảo và bản lĩnh kiên cường của các kỳ thủ sinh viên tài năng.', 'Góp phần duy trì và phát triển phong trào cờ truyền thống trong cộng đồng học sinh sinh viên.', '', '2026-10-28 09:00:00'),
-
-(29, 1, 'Tập Huấn: Viết Báo Cáo Khoa Học & Trích Dẫn Chuẩn IEEE/APA', 0, 150, 'Hội trường Thư viện Tầng 2', '2027-01-10 14:00:00', 4, 'Phòng Khoa học & Hợp tác Quốc tế', 'images/photo-1455390582262-044cdead277a_5_11zon.png', 'Hướng dẫn kỹ năng sử dụng LaTeX, Mendeley, Zotero và cách cấu trúc bài báo khoa học chuẩn quốc tế.', 'Trang bị phương pháp nghiên cứu khoa học bài bản, chuẩn bị cho khóa luận tốt nghiệp và NCKH sinh viên.', '', '2026-10-29 10:00:00'),
-
-(30, 2, 'Workshop Kỹ Năng Quản Lý Thời Gian & Cân Bằng Cuộc Sống', 0, 130, 'Phòng Kỹ năng Mềm Nhà D', '2027-01-12 15:00:00', 4, 'Chuyên gia Tâm lý Giáo dục', 'images/nghe.jpg', 'Phương pháp ma trận Eisenhower, kỹ thuật Pomodoro và cách kiểm soát căng thẳng trong mùa thi cử.', 'Giúp sinh viên vượt qua áp lực đồng trang lứa và quản trị bản thân hiệu quả hơn.', '', '2026-10-30 11:00:00'),
-
-(31, 3, 'Dạ Hội Khiêu Vũ Sinh Viên: \'Vũ Điệu Mùa Xuân 2027\'', 35000, 160, 'Sảnh Tiệc Nhà Đa Năng', '2027-01-15 19:00:00', 5, 'CLB Khiêu vũ Nghệ thuật UED', 'images/photo-1545128485-c400e7702796_1_11zon.png', 'Đêm dạ hội khiêu vũ sang trọng, quý phái với điệu Valse, Tango chào đón năm mới rực rỡ.', 'Cơ hội để sinh viên thể hiện phong thái tự tin, nét đẹp thanh lịch và giao lưu văn hóa tao nhã.', '', '2026-10-31 14:00:00'),
-
-(32, 4, 'Ngày Hội Thể Thao Dân Gian: Kéo Co, Nhảy Bao Bố & Kẹp Bóng', 0, 200, 'Sân Vận động Trung tâm ĐHSP', '2027-01-18 08:00:00', 4, 'Hội Sinh viên & Đội Công tác Xã hội', 'images/photo-1526976668912-1a811878dd37_16_11zon.png', 'Sân chơi dân gian vui nhộn, tràn ngập tiếng cười và thắt chặt tình đoàn kết giữa các chi đoàn.', 'Tái hiện không khí hội làng truyền thống với những trò chơi vận động bổ ích và sảng khoái.', '', '2026-11-01 15:00:00');
-
--- ----------------------------------------------------------------------------
--- 4. NẠP ĐƠN HÀNG VÀ CHI TIẾT ĐƠN HÀNG MẪU (don_hang & chi_tiet_don)
--- Hai khách hàng mẫu: lan@ued.vn (id=2) và an@ued.vn (id=3), mỗi người có ít nhất 1 đơn.
--- Đơn hàng lưu chi_tiet_don kèm don_gia tại thời điểm đặt.
--- ----------------------------------------------------------------------------
-INSERT INTO don_hang (id, nguoi_dung_id, ma_don, ngay_dat, tong_tien, trang_thai, ghi_chu) VALUES
-(1, 2, 'DH-20261015-001', '2026-10-15 09:30:00', 70000, 'da_thanh_toan', 'Đăng ký vé đêm nhạc và workshop IT'),
-(2, 3, 'DH-20261016-002', '2026-10-16 14:00:00', 30000, 'cho_xac_nhan', 'Đăng ký vé Lễ hội Văn hóa Quốc tế');
-
-INSERT INTO chi_tiet_don (don_hang_id, su_kien_id, so_luong, don_gia) VALUES
-(1, 3, 1, 50000),
-(1, 4, 1, 20000),
-(2, 6, 1, 30000);
-
--- ----------------------------------------------------------------------------
--- 5. NẠP DỮ LIỆU LIÊN HỆ MẪU (lien_he)
--- Có các phản hồi có kèm tệp ảnh và không kèm ảnh.
--- ----------------------------------------------------------------------------
-INSERT INTO lien_he (id, ho_ten, email, so_dien_thoai, khoa_vien, noi_dung, anh, ngay_tao) VALUES
-(1, 'Trần Minh Hoàng', 'hoangtm@ued.vn', '0905111222', 'Khoa Toán - Tin', 'Em muốn đăng ký tham gia đội hỗ trợ kỹ thuật cho Workshop AI được không ạ?', NULL, '2026-10-05 10:15:00'),
-(2, 'Phan Thị Thu Hà', 'haptt@ued.vn', '0912333444', 'Khoa Sư phạm Khoa học Tự nhiên', 'Ban tổ chức cho em hỏi sinh viên khoa ngoài có được nhận điểm rèn luyện khi xem nhạc hội không ạ?', NULL, '2026-10-06 14:20:00'),
-(3, 'Lê Quốc Bảo', 'baolq@ued.vn', '0935555666', 'Khoa Tâm lý - Giáo dục', 'Em xin gửi ảnh minh chứng đã chuyển khoản giữ chỗ vé VIP Đêm nhạc hội ạ.', 'avatar_1791384540_6667.jpg', '2026-10-07 16:45:00');
-
--- ----------------------------------------------------------------------------
--- 6. NẠP DANH SÁCH THÀNH VIÊN NHÓM 14 (thanh_vien)
--- 5 thành viên của nhóm 14.
--- ----------------------------------------------------------------------------
-INSERT INTO thanh_vien (mssv, ho_ten, nguoi_dung_id) VALUES
-('3120224065', 'Đinh Trịnh Ngọc Hưng', 4),
-('3120224011', 'Nguyễn Hoài Bảo', NULL),
-('3120224024', 'Lê Phú Đạt', 6),
-('3120224106', 'Phan Nhuận', NULL),
-('3120224153', 'Nguyễn Thị Kiều Trang', NULL);
-
--- ----------------------------------------------------------------------------
--- 7. NẠP DỮ LIỆU SỔ LƯU BÚT TRANG CÁ NHÂN (tv_luu_but)
--- ----------------------------------------------------------------------------
-INSERT INTO tv_luu_but (id, mssv, ten_khach, vai_tro, loi_nhan, thoi_gian) VALUES
-(1, '3120224065', 'Nguyễn Hoài Bảo', 'Bạn cùng nhóm 14', 'Chúc Hưng hoàn thành xuất sắc đồ án môn Thiết kế Web nhé! Profile cá nhân thiết kế rất chuyên nghiệp và chỉn chu.', '2026-10-10 09:00:00'),
-(2, '3120224065', 'Trần Thị Đoan Trang', 'Bạn cùng lớp', 'Giao diện web mượt mà, tối ưu hỗ trợ tiếp cận a11y và đồng hồ đếm ngược thi rất hữu ích!', '2026-10-11 10:30:00'),
-(3, '3120224065', 'Hồ Văn Nhuận', 'Đồng nghiệp / Bạn bè', 'Các chức năng máy chủ chạy rất chuẩn, chúc nhóm 14 đạt điểm tối đa môn học!', '2026-10-12 14:00:00'),
-(4, '3120224065', 'Phan Văn Khang', 'Giảng viên', 'Chúc mừng em Hưng đã hoàn thành xuất sắc chương trình môn học.', '2026-10-13 16:20:00'),
-(5, '3120224065', 'Lê Phú Đạt', 'Bạn cùng nhóm 14', 'Hệ thống UniEvent chạy mượt quá bạn ơi, giao diện dark theme cực đỉnh!', '2026-10-14 08:45:00'),
-(6, '3120224065', 'Nguyễn Thị Kiều Trang', 'Bạn cùng nhóm 14', 'Cảm ơn trưởng nhóm Hưng đã luôn nhiệt tình hỗ trợ các thành viên hoàn thành tiến độ đồ án!', '2026-10-15 11:15:00'),
-(7, '3120224011', 'Đinh Trịnh Ngọc Hưng', 'Bạn cùng nhóm 14', 'Trang cá nhân của Bảo rất đẹp, hệ thống lọc kỹ năng qua GET chạy rất mượt!', '2026-10-12 09:00:00'),
-(8, '3120224011', 'Lê Phú Đạt', 'Bạn cùng nhóm 14', 'Form hẹn lịch tư vấn học tập của Bảo xử lý PRG rất chuẩn nhé.', '2026-10-13 15:30:00');
-
--- ----------------------------------------------------------------------------
--- 8. NẠP DỮ LIỆU BỘ ĐẾM LƯỢT XEM THEO NGÀY (tv_luot_xem)
--- ----------------------------------------------------------------------------
-INSERT INTO tv_luot_xem (mssv, ngay, so_luot) VALUES
-('3120224065', '2026-10-10', 12),
-('3120224065', '2026-10-11', 18),
-('3120224065', '2026-10-12', 25),
-('3120224065', '2026-10-13', 31),
-('3120224065', '2026-10-14', 40),
-('3120224065', '2026-10-15', 52),
-('3120224065', '2026-10-16', 65),
-('3120224011', '2026-10-15', 20),
-('3120224011', '2026-10-16', 28);
-
--- ----------------------------------------------------------------------------
--- 9. NẠP DỮ LIỆU ĐÁNH GIÁ NĂNG LỰC CÁ NHÂN (tv_danh_gia) - Phan Nhuận
--- ----------------------------------------------------------------------------
-INSERT INTO tv_danh_gia (id, mssv, ho_ten, ky_nang, so_sao, nhan_xet, ngay_tao) VALUES
-(1, '3120224106', 'Nguyễn Văn An', 'HTML5 / CSS3 & a11y', 5, 'Code giao diện rất chuẩn ngữ nghĩa, hỗ trợ tiếp cận cực tốt.', '2026-10-10 10:00:00'),
-(2, '3120224106', 'Trần Thị Thảo', 'PHP Server-side & MVC', 5, 'Logic xử lý phân trang và truy vấn dữ liệu viết rất sạch sẽ.', '2026-10-12 15:30:00');
-
--- ----------------------------------------------------------------------------
--- 10. NẠP DỮ LIỆU ĐIỂM HỌC PHẦN (tv_diem_hoc_phan) - Lê Phú Đạt
--- ----------------------------------------------------------------------------
-INSERT INTO tv_diem_hoc_phan (id, mssv, ten_mon, diem_a1, diem_a2, diem_a3, diem_tb, diem_chu, ngay_tinh) VALUES
-(1, '3120224024', 'Thiết kế và Lập trình Web', 9.0, 8.5, 9.5, 9.1, 'A', '2026-10-14 09:00:00'),
-(2, '3120224024', 'Cơ sở dữ liệu', 8.5, 8.0, 8.5, 8.4, 'B+', '2026-10-14 09:15:00');
-
--- ----------------------------------------------------------------------------
--- 11. NẠP DỮ LIỆU DỰ TOÁN WEB (tv_du_toan_web) - Nguyễn Thị Kiều Trang
--- ----------------------------------------------------------------------------
-INSERT INTO tv_du_toan_web (id, mssv, loai_website, so_trang, goi_ui, tong_chi_phi, tien_do_ngay, ngay_tao) VALUES
-(1, '3120224153', 'Landing Page sự kiện', 5, 'Responsive chuẩn', 3800000, 8, '2026-10-15 14:00:00');
-
--- ----------------------------------------------------------------------------
--- 12. NẠP DỮ LIỆU ĐẶT LỊCH TƯ VẤN (tv_tu_van) - Nguyễn Hoài Bảo
--- ----------------------------------------------------------------------------
-INSERT INTO tv_tu_van (id, mssv, ho_ten, email, chu_de, noi_dung, trang_thai, ngay_gui) VALUES
-(1, '3120224011', 'Trần Thị Thu Hà', 'thuha.ued@gmail.com', 'Học tập & Đồ án', 'Em muốn nhờ anh tư vấn về hướng phát triển đồ án môn Thiết kế Web.', 'da_xu_ly', '2026-10-14 10:30:00'),
-(2, '3120224011', 'Phạm Minh Khôi', 'khoi.pm@gmail.com', 'Dự án UniEvent', 'Rất ấn tượng với giao diện và kiến trúc của UniEvent, muốn trao đổi học hỏi thêm.', 'chua_xu_ly', '2026-10-15 16:45:00');
-
--- ----------------------------------------------------------------------------
--- 13. NẠP DỮ LIỆU BẢN TIN CÔNG NGHỆ (tv_ban_tin) - Nguyễn Thị Kiều Trang
--- ----------------------------------------------------------------------------
-INSERT INTO tv_ban_tin (id, mssv, ho_ten, email, chu_de, ngay_dang_ky) VALUES
-(1, '3120224153', 'Lê Thị Mai', 'sinhvien1@ued.vn', 'Web Dev & UI/UX', '2026-10-14 08:30:00'),
-(2, '3120224153', 'Trần Văn Bình', 'sinhvien2@ued.vn', 'AI & Khai phá dữ liệu', '2026-10-15 11:20:00');
+INSERT INTO luot_soat_ve (id, ve_id, suat_chieu_id, ma_ve_nhap, nhan_vien_id, ket_qua, ghi_chu, thoi_gian) VALUES
+(1, 2, 1, 'b2c3d4e5f60718293a4b5c6d7e8f90a1', 2, 'hop_le', 'Ghế E6 - Nguyễn Thị Lan', '2026-12-08 18:05:00');

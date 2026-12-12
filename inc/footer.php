@@ -1,88 +1,61 @@
 <?php
 declare(strict_types=1);
-
-$goc ??= '';
 ?>
-  <footer class="vung-chan site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="d-flex align-items-center gap-2 mb-3">
-          <img
-            src="<?= $goc ?>images/logo.png"
-            alt="Logo UniEvent"
-            width="36"
-            height="36"
-            style="border-radius: var(--radius-nho);"
-          />
-          <span class="fs-h3 fw-bold text-chinh" style="letter-spacing: -0.02em;">UniEvent</span>
+  <footer class="cm-footer mt-auto">
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="img/logo-cinema.jpg" alt="Logo CI NÊ MA" class="cm-brand__logo">
+            <div>
+              <strong class="text-white fs-5 d-block lh-1">CI NÊ MA</strong>
+              <small style="color:var(--cm-orange);font-size:0.72rem;font-weight:700;">XEM LÀ MÊ</small>
+            </div>
+          </div>
+          <p class="small text-cm-muted mb-2">
+            Hệ thống đặt vé xem phim trực tuyến Dark Cinema — chọn ghế theo thời gian thực và nhận vé điện tử QR.
+          </p>
+          <div class="small text-cm-muted">
+            459 Tôn Đức Thắng, Liên Chiểu, Đà Nẵng
+          </div>
         </div>
-        <p class="fs-meta" style="line-height: 1.6; color: var(--chu-phu);">
-          Nền tảng truyền thông và quản lý sự kiện chính thức dành cho sinh viên
-          Trường Đại học Sư phạm – Đại học Đà Nẵng.
-        </p>
-        <p class="fs-meta mt-2" style="color: var(--chu-nhat);">
-          <?= uiIcon('pin', 'icon-muted', 14) ?> Địa chỉ: 459 Tôn Đức Thắng, Phường Hòa Khánh Nam, Quận Liên Chiểu, TP. Đà Nẵng
-        </p>
-      </div>
 
-      <div>
-        <h2 class="footer-tieu-de">Liên kết nhanh</h2>
-        <ul>
-          <li><a href="<?= $goc ?>index.php">Trang chủ</a></li>
-          <li><a href="<?= $goc ?>danh-sach.php">Danh sách sự kiện</a></li>
-          <li><a href="<?= $goc ?>gio-hang.php">Giỏ vé đăng ký</a></li>
-          <li><a href="<?= $goc ?>gioi-thieu.php">Về chúng tôi</a></li>
-          <li><a href="<?= $goc ?>lien-he.php">Liên hệ ban tổ chức</a></li>
-        </ul>
-      </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h3 class="cm-footer__heading">Giới thiệu</h3>
+          <ul class="list-unstyled cm-footer__links">
+            <li><a href="index.php">Trang chủ</a></li>
+            <li><a href="phim.php">Kho phim (30 phim)</a></li>
+            <li><a href="index.php#lich-chieu">Lịch chiếu theo ngày</a></li>
+          </ul>
+        </div>
 
-      <div>
-        <h2 class="footer-tieu-de">Hỗ trợ sinh viên</h2>
-        <ul>
-          <li><a href="<?= $goc ?>danh-sach.php">Đăng ký tham gia sự kiện</a></li>
-          <li><a href="<?= $goc ?>danh-sach.php">Tích lũy điểm rèn luyện</a></li>
-          <li><a href="<?= $goc ?>lien-he.php">Câu hỏi thường gặp (FAQ)</a></li>
-          <li><a href="<?= $goc ?>lien-he.php">Bảo mật thông tin sinh viên</a></li>
-        </ul>
-      </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h3 class="cm-footer__heading">Góc điện ảnh</h3>
+          <ul class="list-unstyled cm-footer__links">
+            <li><a href="phim.php?trang_thai=dang_chieu">Phim đang chiếu</a></li>
+            <li><a href="phim.php?trang_thai=sap_chieu">Phim sắp chiếu</a></li>
+            <li><a href="ve-cua-toi.php">Vé điện tử QR của tôi</a></li>
+          </ul>
+        </div>
 
-      <div>
-        <h2 class="footer-tieu-de">Kết nối mạng xã hội</h2>
-        <p style="color: var(--chu-phu); font-size: var(--co-chu-nho);">Theo dõi các kênh thông tin chính thức của Đoàn - Hội trường ĐHSP:</p>
-        <div class="mang-xa-hoi mt-3">
-          <a
-            href="https://www.facebook.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook UniEvent"
-          ><?= uiIcon('facebook', '', 18) ?></a>
-          <a
-            href="https://www.youtube.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Kênh YouTube UniEvent"
-          ><?= uiIcon('youtube', '', 18) ?></a>
-          <a
-            href="https://twitter.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Twitter UniEvent"
-          ><?= uiIcon('twitter', '', 18) ?></a>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="cm-footer__heading">Hỗ trợ</h3>
+          <ul class="list-unstyled cm-footer__links">
+            <li>Hotline: <strong class="text-white">(0236) 3841 323</strong></li>
+            <li>Giờ mở cửa: 08:30 – 23:30</li>
+            <li>Đồ án LTW08 — ĐH Sư phạm – ĐHĐN</li>
+          </ul>
         </div>
       </div>
-    </div>
 
-    <div class="footer-bottom">
-      <div class="container">
-        <p>
-          © 2026 UniEvent — Hệ thống Quản lý Sự kiện | Khoa Toán - Tin, Trường
-          Đại học Sư phạm – Đại học Đà Nẵng.
-        </p>
+      <hr class="border-secondary border-opacity-25 my-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small text-cm-muted">
+        <span>&copy; <?= date('Y') ?> CineMini Cinema.</span>
+        <span>Đặt vé trực tuyến &amp; Vé QR 24/7</span>
       </div>
     </div>
   </footer>
-
-  <script type="module" src="<?= $goc ?>js/main.js"></script>
-  <script src="<?= $goc ?>js/gio-hang.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
