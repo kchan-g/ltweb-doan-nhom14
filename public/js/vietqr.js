@@ -25,7 +25,7 @@ if (statusBox) {
   const kiemTra = async () => {
     if (!maDon) return;
     try {
-      const res = await fetch(`api/kiem-tra-thanh-toan.php?ma_don=${encodeURIComponent(maDon)}`, {
+      const res = await fetch(`/api/kiem-tra-thanh-toan?ma_don=${encodeURIComponent(maDon)}`, {
         headers: { 'Accept': 'application/json' },
       });
       if (!res.ok) return;
@@ -34,7 +34,7 @@ if (statusBox) {
         clearInterval(timer);
         statusBox.className = 'alert alert-success py-2 small mb-0';
         statusBox.textContent = 'Đã nhận thanh toán! Đang chuyển sang trang vé QR...';
-        setTimeout(() => { window.location.href = 've-cua-toi.php'; }, 900);
+        setTimeout(() => { window.location.href = '/ve-cua-toi'; }, 900);
       } else if (data.trang_thai === 'da_huy') {
         clearInterval(timer);
         statusBox.className = 'alert alert-danger py-2 small mb-0';
@@ -46,4 +46,17 @@ if (statusBox) {
   };
 
   timer = setInterval(kiemTra, 3000);
+}
+
+const expireBox = document.getElementById('vietqr-expire-countdown');
+const expireText = document.getElementById('vietqr-expire-text');
+if (expireBox && expireText) {
+  let secs = Number(expireBox.dataset.giay || 0);
+  setInterval(() => {
+    if (secs <= 0) return;
+    secs -= 1;
+    const m = String(Math.floor(secs / 60)).padStart(2, '0');
+    const s = String(secs % 60).padStart(2, '0');
+    expireText.textContent = `${m}:${s}`;
+  }, 1000);
 }
