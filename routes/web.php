@@ -26,7 +26,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/soat-ve', [CheckinController::class, 'index'])->name('checkin.index');
     Route::post('/api/soat-ve', [CheckinController::class, 'scan'])->name('api.checkin.scan');
-
+});
 Route::middleware('guest')->group(function () {
     Route::get('/dang-nhap', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/dang-nhap', [AuthController::class, 'login']);
