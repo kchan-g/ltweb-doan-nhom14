@@ -13,6 +13,8 @@ Route::get('/phim', [PhimController::class, 'index'])->name('phim.index');
 Route::get('/phim/{id}', [PhimController::class, 'show'])->whereNumber('id')->name('phim.show');
 Route::middleware('auth')->group(function () {
     Route::get('/thong-ke', [StatsController::class, 'index'])->name('admin.stats');
+});
+
 Route::middleware('guest')->group(function () {
     Route::get('/dang-nhap', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/dang-nhap', [AuthController::class, 'login']);
