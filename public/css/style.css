@@ -959,7 +959,7 @@ input:focus-visible,
 
 .seat-item--dang-giu {
   background: #78350f;
-  border: 1px dashed #f59e0b;
+  border: 2px dashed #fbbf24;
   color: #fde68a;
   cursor: not-allowed;
 }
