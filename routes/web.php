@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Api\SeatHoldController;
 use App\Http\Controllers\Api\SeatStatusController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CheckinController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MyTicketController;
 use App\Http\Controllers\PhimController;
@@ -37,6 +39,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/thanh-toan-vietqr/{maDon}', [BookingController::class, 'simulateVietqr'])->name('booking.vietqr.simulate');
     Route::post('/don-ve/{maDon}/huy', [BookingController::class, 'cancelOrder'])->name('booking.cancel');
     Route::get('/api/kiem-tra-thanh-toan', [BookingController::class, 'checkPayment'])->name('api.payment.check');
+
+    Route::get('/quan-tri', [AdminController::class, 'index'])->name('admin.index');
+    Route::post('/quan-tri/phim', [AdminController::class, 'storeMovie'])->name('admin.movies.store');
+    Route::delete('/quan-tri/phim/{id}', [AdminController::class, 'destroyMovie'])->whereNumber('id')->name('admin.movies.destroy');
+    Route::post('/quan-tri/suat-chieu', [AdminController::class, 'storeShowtime'])->name('admin.showtimes.store');
+    Route::post('/quan-tri/phong-chieu', [AdminController::class, 'storeRoom'])->name('admin.rooms.store');
+    Route::post('/quan-tri/bo-cuc-ghe', [AdminController::class, 'saveSeatLayout'])->name('admin.seats.save');
+
+    Route::get('/soat-ve', [CheckinController::class, 'index'])->name('checkin.index');
+    Route::post('/api/soat-ve', [CheckinController::class, 'scan'])->name('api.checkin.scan');
 });
 
 Route::post('/api/webhook-vietqr', [BookingController::class, 'webhookVietqr'])->name('api.webhook.vietqr');

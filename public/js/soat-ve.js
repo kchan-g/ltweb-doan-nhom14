@@ -97,7 +97,7 @@ async function guiSoatVe(maVe) {
   if (!suatId || !maVe || dangXuLy) return;
   dangXuLy = true;
   try {
-    const res = await fetch('api/soat-ve.php', {
+    const res = await fetch('/api/soat-ve', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
       body: JSON.stringify({ suat_id: suatId, ma_ve: maVe }),
