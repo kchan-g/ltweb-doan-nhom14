@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\StatsController;
 use App\Http\Controllers\Api\SeatHoldController;
 use App\Http\Controllers\Api\SeatStatusController;
 use App\Http\Controllers\AuthController;
@@ -49,6 +50,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/soat-ve', [CheckinController::class, 'index'])->name('checkin.index');
     Route::post('/api/soat-ve', [CheckinController::class, 'scan'])->name('api.checkin.scan');
+
+    Route::get('/thong-ke', [StatsController::class, 'index'])->name('admin.stats');
 });
 
 Route::post('/api/webhook-vietqr', [BookingController::class, 'webhookVietqr'])->name('api.webhook.vietqr');
