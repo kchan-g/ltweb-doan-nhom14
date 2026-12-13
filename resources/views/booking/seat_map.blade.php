@@ -179,7 +179,6 @@
         <label for="phuong-thuc" class="form-label small fw-semibold">Hình thức thanh toán</label>
         <select name="phuong_thuc" id="phuong-thuc" class="form-select form-select-sm">
           <option value="vietqr" selected>Thanh toán trực tuyến (VietQR)</option>
-          <option value="gia_lap_online">Thanh toán nhanh (Giả lập)</option>
           <option value="tai_quay">Thanh toán tại quầy</option>
         </select>
       </div>

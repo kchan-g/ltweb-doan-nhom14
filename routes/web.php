@@ -37,7 +37,6 @@ Route::middleware('auth')->group(function () {
     Route::match(['post', 'delete'], '/api/giu-ghe', [SeatHoldController::class, 'handle'])->name('api.seat-hold');
     Route::post('/dat-ve', [BookingController::class, 'store'])->name('booking.store');
     Route::get('/thanh-toan-vietqr/{maDon}', [BookingController::class, 'vietqr'])->name('booking.vietqr');
-    Route::post('/thanh-toan-vietqr/{maDon}', [BookingController::class, 'simulateVietqr'])->name('booking.vietqr.simulate');
     Route::post('/don-ve/{maDon}/huy', [BookingController::class, 'cancelOrder'])->name('booking.cancel');
     Route::get('/api/kiem-tra-thanh-toan', [BookingController::class, 'checkPayment'])->name('api.payment.check');
 

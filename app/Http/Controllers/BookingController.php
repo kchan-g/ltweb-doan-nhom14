@@ -89,25 +89,6 @@ class BookingController extends Controller
         return redirect($redirectUrl)->with('error', $kq['thong_bao']);
     }
 
-    public function simulateVietqr(string $maDon)
-    {
-        if (!config('app.debug')) {
-            abort(403, 'Chức năng giả lập chỉ bật trong môi trường phát triển.');
-        }
-
-        $don = $this->datVeService->timDonTheoMa($maDon, (int) Auth::id());
-        if (!$don) {
-            abort(404);
-        }
-
-        $kq = $this->datVeService->xacNhanThanhToanVietQR($maDon, (int) $don->tong_tien);
-        if ($kq['thanh_cong']) {
-            return redirect('/ve-cua-toi')->with('success', 'Thanh toán VietQR thành công! Vé điện tử QR của bạn đã sẵn sàng.');
-        }
-
-        return back()->with('error', $kq['thong_bao']);
-    }
-
     public function checkPayment(Request $request): JsonResponse
     {
         $maDon = trim((string) $request->query('ma_don', ''));

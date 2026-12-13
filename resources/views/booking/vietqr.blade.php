@@ -83,14 +83,6 @@
         </div>
 
         <div class="d-flex flex-wrap gap-2 mt-4 align-items-center">
-          @if(config('app.debug'))
-            <form method="post" action="{{ url('/thanh-toan-vietqr/' . $don->ma_don) }}" class="m-0">
-              @csrf
-              <button type="submit" class="btn cm-btn-orange btn-sm">
-                Giả lập đã chuyển khoản (Test)
-              </button>
-            </form>
-          @endif
           <form method="post" action="{{ url('/don-ve/' . $don->ma_don . '/huy') }}" class="m-0" onsubmit="return confirm('Hủy đơn này và trả lại ghế trống để chọn lại?');">
             @csrf
             <button type="submit" class="btn btn-outline-danger btn-sm">

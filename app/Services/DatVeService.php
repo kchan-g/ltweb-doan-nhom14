@@ -127,7 +127,7 @@ class DatVeService
         if (count($dsId) > self::TOI_DA_GHE_MOT_LAN) {
             return ['thanh_cong' => false, 'thong_bao' => 'Mỗi lần chỉ được đặt tối đa ' . self::TOI_DA_GHE_MOT_LAN . ' ghế.'];
         }
-        if (!in_array($phuongThuc, ['vietqr', 'gia_lap_online', 'tai_quay'], true)) {
+        if (!in_array($phuongThuc, ['vietqr', 'tai_quay'], true)) {
             $phuongThuc = 'vietqr';
         }
 
@@ -186,7 +186,7 @@ class DatVeService
             }
 
             $maDon = 'CM' . date('ymd') . strtoupper(Str::random(6));
-            $trangThaiDon = $phuongThuc === 'gia_lap_online' ? 'da_thanh_toan' : 'cho_thanh_toan';
+            $trangThaiDon = 'cho_thanh_toan';
 
             $donId = DB::table('don_ve')->insertGetId([
                 'user_id'       => $userId,
