@@ -1,0 +1,1182 @@
+/* ==========================================================================
+ * CineMini - Giao diện Dark Cinema (Lấy cảm hứng từ video demo CineMê)
+ * Bảng màu: Dark Espresso (#121110), Card (#1b1917), Cinema Orange (#f58020)
+ * ========================================================================== */
+
+:root {
+  --cm-bg: #121110;
+  --cm-surface: #1b1917;
+  --cm-surface-2: #24211e;
+  --cm-border: #332f2b;
+  --cm-text: #f8fafc;
+  --cm-muted: #a8a29e;
+  --cm-orange: #f58020;
+  --cm-orange-btn: #c85000;
+  --cm-orange-dark: #a84300;
+  --cm-navy: #034ea2;
+  --cm-blue: #38bdf8;
+  --cm-vip: #db2777;
+  --cm-doi: #dc2626;
+  --cm-header-height: 74px;
+}
+
+html {
+  scroll-padding-top: var(--cm-header-height);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--cm-bg);
+  color: var(--cm-text);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .cm-heading-font {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+.seat-item:focus-within {
+  outline: 2px solid var(--cm-orange);
+  outline-offset: 2px;
+}
+
+.text-cm-muted { color: var(--cm-muted) !important; }
+.text-muted { color: var(--cm-muted) !important; }
+.text-dark { color: var(--cm-text) !important; }
+
+/* Dark Bootstrap surface & form overrides */
+.form-control,
+.form-select {
+  background-color: var(--cm-surface-2);
+  border-color: var(--cm-border);
+  color: var(--cm-text);
+}
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--cm-surface-2);
+  border-color: var(--cm-orange);
+  color: var(--cm-text);
+  box-shadow: 0 0 0 0.2rem rgba(245, 128, 32, 0.2);
+}
+.form-control::placeholder {
+  color: #78716c;
+}
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--cm-text);
+  --bs-table-border-color: var(--cm-border);
+}
+.page-link {
+  background-color: var(--cm-surface);
+  border-color: var(--cm-border);
+  color: var(--cm-text);
+}
+.page-link:hover {
+  background-color: var(--cm-surface-2);
+  border-color: var(--cm-orange);
+  color: var(--cm-orange);
+}
+.page-item.active .page-link {
+  background-color: var(--cm-orange-btn);
+  border-color: var(--cm-orange-btn);
+  color: #ffffff;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.cm-btn-orange {
+  background-color: var(--cm-orange-btn);
+  border-color: var(--cm-orange-btn);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.cm-btn-orange:hover,
+.cm-btn-orange:focus {
+  background-color: var(--cm-orange-dark);
+  border-color: var(--cm-orange-dark);
+  color: #ffffff;
+}
+
+.btn-outline-primary {
+  color: var(--cm-orange);
+  border-color: var(--cm-orange);
+  font-weight: 600;
+}
+.btn-outline-primary:hover {
+  background-color: var(--cm-orange-btn);
+  border-color: var(--cm-orange-btn);
+  color: #ffffff;
+}
+
+/* ---------- Header ---------- */
+.cm-header {
+  background: rgba(18, 17, 16, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cm-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.cm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cm-brand__logo {
+  height: 44px;
+  width: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--cm-border);
+  flex-shrink: 0;
+}
+
+.cm-brand__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--cm-orange) 0%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(245, 128, 32, 0.28);
+}
+
+.cm-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.cm-brand__name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.18rem;
+  color: #ffffff;
+}
+
+.cm-brand__sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cm-orange);
+  letter-spacing: 0.04em;
+}
+
+.cm-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cm-nav__link {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 7px;
+  text-decoration: none;
+  color: #d6d3d1;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cm-nav__link:hover,
+.cm-nav__link.is-active {
+  color: var(--cm-orange);
+  background: rgba(245, 128, 32, 0.12);
+}
+
+.cm-lang-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cm-surface-2);
+  border: 1px solid var(--cm-border);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e7e5e4;
+}
+
+.cm-lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  display: inline-block;
+}
+
+.cm-user-pill {
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  background: var(--cm-surface-2);
+  border: 1px solid var(--cm-border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.cm-user-pill__avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cm-orange-btn);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cm-menu-btn { display: none; }
+
+@media (max-width: 991px) {
+  .js .cm-menu-btn { display: inline-block; }
+  .js .cm-nav {
+    display: none;
+    width: 100%;
+    order: 4;
+    padding-top: 10px;
+    border-top: 1px solid var(--cm-border);
+  }
+  .js .cm-nav.is-open { display: block; }
+  .cm-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ==========================================================================
+ * Hero Banner + Phim Hot Trong Tháng (Numbered Strip 1..7)
+ * ========================================================================== */
+.cm-hero {
+  position: relative;
+  background: #0c0b0a;
+  overflow: hidden;
+}
+
+.cm-hero__slide {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  padding: 44px 0 36px;
+}
+
+.cm-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px) brightness(0.42);
+  transform: scale(1.06);
+  z-index: 0;
+}
+
+.cm-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0.45) 0%, rgba(18, 17, 16, 0.88) 78%, #121110 100%),
+              linear-gradient(90deg, rgba(18, 17, 16, 0.92) 0%, rgba(18, 17, 16, 0.45) 60%, rgba(18, 17, 16, 0.7) 100%);
+  z-index: 1;
+}
+
+.cm-hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+.cm-hot-strip {
+  position: relative;
+  z-index: 3;
+  padding: 8px 0 30px;
+  background: linear-gradient(180deg, transparent 0%, #121110 35%);
+}
+
+.cm-hot-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(120px, 1fr));
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.cm-hot-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: var(--cm-text);
+  transition: transform 0.2s ease;
+}
+
+.cm-hot-card:hover {
+  transform: translateY(-4px);
+  color: var(--cm-orange);
+}
+
+.cm-hot-card__poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--cm-surface);
+}
+
+.cm-hot-card__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cm-hot-card__rank {
+  position: absolute;
+  top: -8px;
+  left: -4px;
+  z-index: 4;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 2.3rem;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95), 0 0 2px #000000;
+  pointer-events: none;
+}
+
+.cm-hot-card__title {
+  margin-top: 7px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+ * Diagonal Marquee Ribbon (XEM LÀ MÊ • CHÀO MỪNG ĐẾN VỚI CINEMINI)
+ * ========================================================================== */
+.cm-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0 28px;
+  background: var(--cm-bg);
+}
+
+.cm-marquee-band {
+  display: flex;
+  white-space: nowrap;
+  padding: 9px 0;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.cm-marquee-band--orange {
+  background: var(--cm-orange-btn);
+  color: #ffffff;
+  transform: rotate(-1.3deg) scale(1.03);
+  box-shadow: 0 6px 20px rgba(200, 80, 0, 0.28);
+}
+
+.cm-marquee-band--dark {
+  background: #24211e;
+  color: var(--cm-orange);
+  border-top: 1px solid var(--cm-border);
+  border-bottom: 1px solid var(--cm-border);
+  transform: rotate(1.1deg) scale(1.03);
+  margin-top: -4px;
+}
+
+.cm-marquee-track {
+  display: inline-flex;
+  gap: 36px;
+  animation: cm-marquee 26s linear infinite;
+}
+
+@keyframes cm-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+ * 4-Step Progress Bar (Trang chủ -> Chọn phim -> Đặt vé -> Thanh toán)
+ * ========================================================================== */
+.cm-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 780px;
+  margin: 12px auto 34px;
+  position: relative;
+}
+
+.cm-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  gap: 6px;
+}
+
+.cm-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: calc(50% + 22px);
+  width: calc(100% - 44px);
+  height: 2px;
+  background: var(--cm-border);
+}
+
+.cm-step.is-done:not(:last-child)::after {
+  background: var(--cm-orange);
+}
+
+.cm-step__circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cm-surface-2);
+  border: 2px solid var(--cm-border);
+  color: var(--cm-muted);
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cm-step.is-active .cm-step__circle {
+  background: var(--cm-orange-btn);
+  border-color: var(--cm-orange);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(245, 128, 32, 0.22);
+}
+
+.cm-step.is-done .cm-step__circle {
+  background: rgba(245, 128, 32, 0.2);
+  border-color: var(--cm-orange);
+  color: var(--cm-orange);
+}
+
+.cm-step__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cm-muted);
+}
+
+.cm-step.is-active .cm-step__label {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+ * Section Header, Tabs & Movie Grid Cards (Dark Cinema)
+ * ========================================================================== */
+.gx-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.gx-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.gx-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 22px;
+  background: var(--cm-orange);
+  border-radius: 2px;
+}
+
+.gx-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 2px solid var(--cm-border);
+}
+
+.gx-tab-btn {
+  background: none;
+  border: none;
+  padding: 8px 4px 10px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--cm-muted);
+  position: relative;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.gx-tab-btn:hover,
+.gx-tab-btn.is-active {
+  color: #ffffff;
+}
+
+.gx-tab-btn.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: var(--cm-orange);
+}
+
+.gx-movie-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.gx-poster-wrap {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.gx-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gx-movie-card:hover .gx-poster-img {
+  transform: scale(1.05);
+}
+
+.gx-poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 11, 10, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.gx-movie-card:hover .gx-poster-overlay,
+.gx-poster-wrap:focus-within .gx-poster-overlay {
+  opacity: 1;
+}
+
+@media (hover: none), (max-width: 767px) {
+  .gx-poster-overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(12, 11, 10, 0) 50%, rgba(12, 11, 10, 0.92) 100%);
+    justify-content: flex-end;
+    padding: 10px;
+    gap: 6px;
+  }
+}
+
+.gx-age-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+.gx-age-badge--P  { background: #16a34a; }
+.gx-age-badge--K  { background: #0284c7; }
+.gx-age-badge--T13 { background: #eab308; color: #0f172a; }
+.gx-age-badge--T16 { background: #c85000; }
+.gx-age-badge--T18 { background: #dc2626; }
+
+.gx-duration-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(18, 17, 16, 0.85);
+  color: #f8fafc;
+}
+
+.gx-movie-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin: 10px 0 3px;
+  line-height: 1.35;
+}
+
+.gx-movie-title a {
+  color: #f8fafc;
+  text-decoration: none;
+}
+
+.gx-movie-title a:hover {
+  color: var(--cm-orange);
+}
+
+/* ==========================================================================
+ * Orange Square Date Cards & Showtime Chips
+ * ========================================================================== */
+.cm-date-squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cm-date-square {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 72px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--cm-surface-2);
+  border: 1px solid var(--cm-border);
+  color: #e7e5e4;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.cm-date-square:hover {
+  border-color: var(--cm-orange);
+  color: var(--cm-orange);
+}
+
+.cm-date-square.is-active {
+  background: var(--cm-orange-btn);
+  border-color: var(--cm-orange);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(200, 80, 0, 0.35);
+}
+
+.cm-date-square__day {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cm-date-square__month {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.cm-panel {
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.cm-movie-row {
+  display: flex;
+  gap: 20px;
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cm-movie-row:hover {
+  border-color: #44403c;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 575px) {
+  .cm-movie-row { flex-direction: column; }
+}
+
+.cm-poster {
+  width: 115px;
+  height: 168px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--cm-border);
+  flex-shrink: 0;
+}
+
+.cm-age-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  border-radius: 4px;
+  color: #ffffff;
+  background: var(--cm-orange-btn);
+}
+
+.gx-showtime-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 108px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--cm-border);
+  background: var(--cm-surface-2);
+  color: #f8fafc;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.gx-showtime-btn:hover {
+  border-color: var(--cm-orange);
+  background: rgba(245, 128, 32, 0.14);
+  color: #ffffff;
+}
+
+.gx-showtime-btn.is-current {
+  border-color: var(--cm-orange);
+  background: var(--cm-orange-btn);
+  color: #ffffff;
+}
+
+.gx-showtime-btn__time {
+  font-weight: 800;
+  font-size: 0.96rem;
+}
+
+.gx-showtime-btn__meta {
+  font-size: 0.74rem;
+  color: var(--cm-muted);
+}
+
+.gx-showtime-btn.is-current .gx-showtime-btn__meta {
+  color: #ffedd5;
+}
+
+/* ==========================================================================
+ * Movie Detail Hero
+ * ========================================================================== */
+.gx-detail-hero {
+  position: relative;
+  background: #0c0b0a;
+  color: #ffffff;
+  padding: 40px 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--cm-border);
+}
+
+.gx-detail-hero__bg {
+  position: absolute;
+  inset: -20px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.32);
+  transform: scale(1.08);
+  z-index: 0;
+}
+
+.gx-detail-hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+ * Seat Map (3-Column Dark Cinema Layout like CineMê)
+ * ========================================================================== */
+.cinema-layout-3col {
+  display: grid;
+  grid-template-columns: 270px 1fr 330px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1199px) {
+  .cinema-layout-3col {
+    grid-template-columns: 1fr 330px;
+  }
+  .cinema-col-info {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 991px) {
+  .cinema-layout-3col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cinema-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .cinema-layout { grid-template-columns: 1fr; }
+}
+
+.cinema-screen {
+  text-align: center;
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  border-top: 4px solid var(--cm-orange);
+  background: linear-gradient(180deg, rgba(245, 128, 32, 0.22) 0%, rgba(27, 25, 23, 0) 100%);
+  color: #ffedd5;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 40% 40% 0 0 / 14px 14px 0 0;
+}
+
+.seat-map-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.seat-grid-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 310px;
+}
+
+.seat-row {
+  display: grid;
+  grid-template-columns: 26px repeat(5, minmax(28px, 1fr)) 16px repeat(5, minmax(28px, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+
+.seat-row__label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--cm-orange);
+  text-align: center;
+}
+
+/* Standard seats: Deep Purple like video */
+.seat-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #6d28d9;
+  background: #4c1d95;
+  color: #f5f3ff;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.seat-item input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* VIP seats: Pink/Magenta like video */
+.seat-item--vip {
+  background: #9d174d;
+  border-color: #ec4899;
+  color: #fdf2f8;
+}
+
+/* Couple seats */
+.seat-item--doi {
+  background: #991b1b;
+  border-color: #f87171;
+  color: #fef2f2;
+}
+
+.seat-item:hover:not(.seat-item--da-ban):not(.seat-item--dang-giu) {
+  border-color: var(--cm-orange);
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 2px rgba(245, 128, 32, 0.35);
+}
+
+/* Selected seats: Bright Orange */
+.seat-item--chon,
+.seat-item:has(input:checked) {
+  background: var(--cm-orange-btn) !important;
+  border-color: #fdba74 !important;
+  color: #ffffff !important;
+}
+
+.seat-item--dang-giu {
+  background: #78350f;
+  border: 1px dashed #f59e0b;
+  color: #fde68a;
+  cursor: not-allowed;
+}
+
+.seat-item--da-ban {
+  background: #292524;
+  border-color: #44403c;
+  color: #78716c;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cm-border);
+}
+
+.seat-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--cm-surface-2);
+  border: 1px solid var(--cm-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e7e5e4;
+}
+
+.seat-legend__swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+.seat-legend__swatch--std   { background: #4c1d95; border: 1px solid #6d28d9; }
+.seat-legend__swatch--vip   { background: #9d174d; border: 1px solid #ec4899; }
+.seat-legend__swatch--doi   { background: #991b1b; border: 1px solid #f87171; }
+.seat-legend__swatch--chon  { background: var(--cm-orange-btn); border: 1px solid #fdba74; color: #fff; }
+.seat-legend__swatch--giu   { background: #78350f; border: 1px dashed #f59e0b; }
+.seat-legend__swatch--ban   { background: #292524; border: 1px solid #57534e; color: #a8a29e; }
+
+.hold-timer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: rgba(245, 128, 32, 0.14);
+  border: 1px solid var(--cm-orange);
+  color: #fed7aa;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+ * Dark QR E-Ticket Card (Giống vé QR trong video)
+ * ========================================================================== */
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.eticket {
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.eticket__header {
+  background: linear-gradient(135deg, #292524 0%, #1c1917 100%);
+  color: #ffffff;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid var(--cm-orange);
+}
+
+.eticket__body {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px dashed var(--cm-border);
+}
+
+.eticket__qr {
+  flex-shrink: 0;
+  width: 118px;
+  height: 118px;
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eticket__footer {
+  padding: 10px 16px;
+  background: #171513;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+ * Soát vé QR & Thống kê KPI
+ * ========================================================================== */
+.qr-scanner-box {
+  max-width: 400px;
+  margin: 0 auto 14px;
+  border: 2px solid var(--cm-orange);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0c0b0a;
+  min-height: 220px;
+}
+
+.scan-result-banner {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 5px solid var(--cm-blue);
+  background: #1e293b;
+  color: #f8fafc;
+}
+.scan-result-banner--ok { border-left-color: #22c55e; background: #14532d; color: #dcfce7; }
+.scan-result-banner--warn { border-left-color: #f59e0b; background: #451a03; color: #fef3c7; }
+.scan-result-banner--err { border-left-color: #ef4444; background: #450a0a; color: #fee2e2; }
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-box {
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.kpi-box__label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cm-muted);
+  margin-bottom: 4px;
+}
+
+.kpi-box__value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--cm-orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .charts-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+ * Footer
+ * ========================================================================== */
+.cm-footer {
+  background: #0c0b0a;
+  color: #d6d3d1;
+  border-top: 2px solid var(--cm-orange-btn);
+}
+
+.cm-footer__heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.cm-footer__links li {
+  margin-bottom: 7px;
+  font-size: 0.86rem;
+}
+
+.cm-footer__links a {
+  color: var(--cm-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.cm-footer__links a:hover {
+  color: var(--cm-orange);
+}
