@@ -42,7 +42,7 @@ class SeatMapService
         return DB::table('suat_chieu as sc')
             ->join('phong_chieu as pc', 'pc.id', '=', 'sc.phong_chieu_id')
             ->where('sc.phim_id', $phimId)
-            ->where('sc.trang_thai', 'mo_ban')
+            ->where('sc.trang_thai', 'dang_mo')
             ->orderBy('sc.bat_dau')
             ->select([
                 'sc.id',
@@ -62,6 +62,21 @@ class SeatMapService
      */
     public function soDoGhe(int $suatId, ?int $userId = null): array
     {
+        $expiredIds = DB::table('don_ve')
+            ->where('suat_chieu_id', $suatId)
+            ->where('phuong_thuc', 'vietqr')
+            ->where('trang_thai', 'cho_thanh_toan')
+            ->where('ngay_dat', '<', now()->subMinutes(10))
+            ->pluck('id')
+            ->all();
+
+        if ($expiredIds !== []) {
+            DB::transaction(function () use ($expiredIds) {
+                DB::table('ve')->whereIn('don_ve_id', $expiredIds)->delete();
+                DB::table('don_ve')->whereIn('id', $expiredIds)->update(['trang_thai' => 'da_huy']);
+            });
+        }
+
         $suat = $this->timSuatChieu($suatId);
         if ($suat === null) {
             return ['suat' => null, 'ghe' => [], 'giay_con_lai' => 0];
