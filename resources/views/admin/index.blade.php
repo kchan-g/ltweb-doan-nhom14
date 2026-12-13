@@ -53,6 +53,7 @@
           <div class="col-md-6">
             <label for="the-loai" class="form-label small fw-semibold">Thể loại</label>
             <select id="the-loai" name="the_loai_id" class="form-select form-select-sm" required>
+              <option value="">-- Chọn thể loại --</option>
               @foreach($theLoai as $tl)
                 <option value="{{ $tl->id }}">{{ $tl->ten }}</option>
               @endforeach
@@ -98,6 +99,7 @@
           <div class="col-12">
             <label for="suat-phim" class="form-label small fw-semibold">Chọn phim</label>
             <select id="suat-phim" name="phim_id" class="form-select form-select-sm" required>
+              <option value="">-- Chọn phim --</option>
               @foreach($dsPhim as $p)
                 <option value="{{ $p->id }}">{{ $p->ten }} ({{ $p->thoi_luong }} phút)</option>
               @endforeach
@@ -106,6 +108,7 @@
           <div class="col-md-6">
             <label for="suat-phong" class="form-label small fw-semibold">Phòng chiếu</label>
             <select id="suat-phong" name="phong_chieu_id" class="form-select form-select-sm" required>
+              <option value="">-- Chọn phòng chiếu --</option>
               @foreach($phongChieu as $pc)
                 <option value="{{ $pc->id }}">{{ $pc->ten }} ({{ $pc->tong_ghe }} ghế)</option>
               @endforeach
@@ -123,6 +126,7 @@
           <div class="col-md-6">
             <label for="ngay-chieu" class="form-label small fw-semibold">Ngày chiếu (bảng chọn)</label>
             <select id="ngay-chieu" name="ngay_chieu" class="form-select form-select-sm" required>
+              <option value="">-- Chọn ngày chiếu --</option>
               @foreach($ngayOptions as $opt)
                 <option value="{{ $opt['value'] }}">{{ $opt['label'] }}</option>
               @endforeach
@@ -131,6 +135,7 @@
           <div class="col-md-6">
             <label for="gio-chieu" class="form-label small fw-semibold">Khung giờ chiếu (bảng chọn)</label>
             <select id="gio-chieu" name="gio_chieu" class="form-select form-select-sm" required>
+              <option value="">-- Chọn khung giờ --</option>
               @foreach($khungGioOptions as $gio)
                 <option value="{{ $gio }}">{{ $gio }}</option>
               @endforeach
@@ -384,7 +389,7 @@
   </section>
 
   {{-- Modal Sửa Phim --}}
-  <div class="modal fade" id="modal-sua-phim" tabindex="-1" aria-labelledby="modalSuaPhimLabel" aria-hidden="true">
+  <div class="modal fade" id="modal-sua-phim" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modalSuaPhimLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content bg-dark text-white border border-secondary">
         <div class="modal-header border-secondary">
@@ -410,6 +415,7 @@
             <div class="col-md-4">
               <label for="edit-the-loai" class="form-label small fw-semibold">Thể loại</label>
               <select id="edit-the-loai" name="the_loai_id" class="form-select form-select-sm" required>
+                <option value="">-- Chọn thể loại --</option>
                 @foreach($theLoai as $tl)
                   <option value="{{ $tl->id }}">{{ $tl->ten }}</option>
                 @endforeach
