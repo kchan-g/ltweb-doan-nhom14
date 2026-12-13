@@ -103,7 +103,7 @@ if (qbDataEl && qbForm && qbPhim && qbNgay && qbSuat && qbSubmit) {
   qbForm.addEventListener('submit', (e) => {
     e.preventDefault();
     if (qbSuat.value) {
-      window.location.href = `chon-ghe.php?suat_id=${encodeURIComponent(qbSuat.value)}`;
+      window.location.href = `/chon-ghe/${encodeURIComponent(qbSuat.value)}`;
     }
   });
 }

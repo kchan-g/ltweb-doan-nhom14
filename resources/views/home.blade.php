@@ -223,7 +223,7 @@
               <div class="d-flex flex-wrap gap-2">
                 @foreach($p['suat'] as $sc)
                   @php $con = max(0, (int)$sc->tong_ghe - (int)$sc->da_ban); @endphp
-                  <a href="{{ route('phim.show', $p['phim_id']) }}#suat-chieu" class="gx-showtime-btn">
+                  <a href="{{ url('/chon-ghe/' . $sc->id) }}" class="gx-showtime-btn">
                     <span class="gx-showtime-btn__time">{{ date('H:i', strtotime($sc->bat_dau)) }}</span>
                     <span class="gx-showtime-btn__meta">{{ date('d/m', strtotime($sc->bat_dau)) }} &bull; Còn {{ $con }} ghế</span>
                   </a>

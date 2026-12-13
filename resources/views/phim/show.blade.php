@@ -74,11 +74,11 @@
       <div class="d-flex flex-wrap gap-3">
         @foreach($dsSuat as $sc)
           @php $con = max(0, (int)$sc->tong_ghe - (int)$sc->da_ban); @endphp
-          <div class="gx-showtime-btn" style="min-width:170px;padding:12px 16px;">
+          <a href="{{ url('/chon-ghe/' . $sc->id) }}" class="gx-showtime-btn text-decoration-none" style="min-width:170px;padding:12px 16px;">
             <span class="gx-showtime-btn__time">{{ date('H:i', strtotime($sc->bat_dau)) }} &bull; {{ date('d/m', strtotime($sc->bat_dau)) }}</span>
             <span class="gx-showtime-btn__meta mt-1">{{ $sc->ten_phong }} &bull; {{ number_format($sc->gia_co_ban, 0, ',', '.') }} đ</span>
             <span class="badge bg-warning text-dark mt-2">Còn {{ $con }}/{{ $sc->tong_ghe }} ghế</span>
-          </div>
+          </a>
         @endforeach
       </div>
     @endif
