@@ -896,6 +896,8 @@ input:focus-visible,
 }
 
 .seat-row__label {
+  width: 22px;
+  flex-shrink: 0;
   font-weight: 700;
   font-size: 0.8rem;
   color: var(--cm-orange);

@@ -33,6 +33,10 @@ class DatVeService
             return ['thanh_cong' => false, 'thong_bao' => 'Suất chiếu không tồn tại hoặc đã ngừng bán.', 'code' => 404];
         }
 
+        if (\Illuminate\Support\Carbon::parse($suat->bat_dau)->lte(now())) {
+            return ['thanh_cong' => false, 'thong_bao' => 'Suất chiếu đã bắt đầu hoặc đã qua giờ chiếu, không thể giữ ghế.', 'code' => 422];
+        }
+
         $ghe = DB::table('ghe')
             ->where('id', $gheId)
             ->where('phong_chieu_id', $suat->phong_chieu_id)
@@ -143,6 +147,10 @@ class DatVeService
 
             if (!$suat) {
                 return ['thanh_cong' => false, 'thong_bao' => 'Suất chiếu không khả dụng.'];
+            }
+
+            if (\Illuminate\Support\Carbon::parse($suat->bat_dau)->lte(now())) {
+                return ['thanh_cong' => false, 'thong_bao' => 'Suất chiếu đã bắt đầu hoặc đã qua giờ chiếu, không thể đặt vé.'];
             }
 
             $rowsGhe = DB::table('ghe as g')

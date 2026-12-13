@@ -21,7 +21,7 @@ class HomeController extends Controller
             ->join('the_loai as tl', 'tl.id', '=', 'p.the_loai_id')
             ->join('phong_chieu as pc', 'pc.id', '=', 'sc.phong_chieu_id')
             ->where('sc.trang_thai', 'dang_mo')
-            ->where('sc.bat_dau', '>=', now()->startOfDay())
+            ->where('sc.bat_dau', '>', now())
             ->select(
                 'sc.*',
                 'p.ten as ten_phim', 'p.poster', 'p.thoi_luong', 'p.do_tuoi', 'p.mo_ta',

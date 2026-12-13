@@ -43,6 +43,7 @@ class SeatMapService
             ->join('phong_chieu as pc', 'pc.id', '=', 'sc.phong_chieu_id')
             ->where('sc.phim_id', $phimId)
             ->where('sc.trang_thai', 'dang_mo')
+            ->where('sc.bat_dau', '>', now())
             ->orderBy('sc.bat_dau')
             ->select([
                 'sc.id',

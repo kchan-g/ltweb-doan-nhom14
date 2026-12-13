@@ -19,6 +19,11 @@ class SeatMapController extends Controller
         }
 
         $suat = $duLieu['suat'];
+        if ($suat->trang_thai !== 'dang_mo' || \Illuminate\Support\Carbon::parse($suat->bat_dau)->lte(now())) {
+            return redirect('/phim/' . $suat->phim_id)
+                ->with('error', 'Suất chiếu này đã qua giờ chiếu hoặc đã ngừng mở bán.');
+        }
+
         $suatCungPhim = $this->seatMapService->suatCungPhim((int) $suat->phim_id);
 
         $theoHang = [];

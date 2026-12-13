@@ -57,7 +57,7 @@ class PhimController extends Controller
             ->join('phong_chieu as pc', 'pc.id', '=', 'sc.phong_chieu_id')
             ->where('sc.phim_id', $phim->id)
             ->where('sc.trang_thai', 'dang_mo')
-            ->where('sc.bat_dau', '>=', now()->startOfDay())
+            ->where('sc.bat_dau', '>', now())
             ->select(
                 'sc.*',
                 'pc.ten as ten_phong',
