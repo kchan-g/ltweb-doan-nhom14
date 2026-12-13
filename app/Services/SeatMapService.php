@@ -82,16 +82,19 @@ class SeatMapService
             return ['suat' => null, 'ghe' => [], 'giay_con_lai' => 0];
         }
 
+        $now = now();
+        $nowStr = $now->format('Y-m-d H:i:s');
+
         $rows = DB::table('ghe as g')
             ->join('hang_ve as hv', 'hv.id', '=', 'g.hang_ve_id')
             ->leftJoin('ve as v', function ($join) use ($suatId) {
                 $join->on('v.ghe_id', '=', 'g.id')
                     ->where('v.suat_chieu_id', '=', $suatId);
             })
-            ->leftJoin('giu_ghe as gg', function ($join) use ($suatId) {
+            ->leftJoin('giu_ghe as gg', function ($join) use ($suatId, $nowStr) {
                 $join->on('gg.ghe_id', '=', 'g.id')
                     ->where('gg.suat_chieu_id', '=', $suatId)
-                    ->whereRaw('gg.het_han >= NOW()');
+                    ->where('gg.het_han', '>=', $nowStr);
             })
             ->where('g.phong_chieu_id', $suat->phong_chieu_id)
             ->orderBy('g.hang_chu')
@@ -108,7 +111,7 @@ class SeatMapService
                 DB::raw('(' . (int) $suat->gia_co_ban . ' + hv.gia_phu_thu) as gia_ve'),
                 'v.id as ve_id',
                 'gg.user_id as giu_boi_id',
-                DB::raw('TIMESTAMPDIFF(SECOND, NOW(), gg.het_han) as giay_con_lai'),
+                'gg.het_han',
             ])
             ->get();
 
@@ -117,12 +120,16 @@ class SeatMapService
 
         foreach ($rows as $r) {
             $trangThai = 'trong';
+            $giayConLai = $r->het_han
+                ? max(0, (int) $now->diffInSeconds(\Carbon\Carbon::parse($r->het_han), false))
+                : 0;
+
             if ($r->ve_id !== null) {
                 $trangThai = 'da_ban';
             } elseif ($r->giu_boi_id !== null) {
                 if ($userId !== null && (int) $r->giu_boi_id === $userId) {
                     $trangThai = 'dang_giu_boi_toi';
-                    $maxConLai = max($maxConLai, (int) ($r->giay_con_lai ?? 0));
+                    $maxConLai = max($maxConLai, $giayConLai);
                 } else {
                     $trangThai = 'dang_giu';
                 }
@@ -138,7 +145,7 @@ class SeatMapService
                 'ma_mau'       => $r->ma_mau,
                 'gia_ve'       => (int) $r->gia_ve,
                 'trang_thai'   => $trangThai,
-                'giay_con_lai' => $trangThai === 'dang_giu_boi_toi' ? max(0, (int) $r->giay_con_lai) : 0,
+                'giay_con_lai' => $trangThai === 'dang_giu_boi_toi' ? $giayConLai : 0,
             ];
         }
 
