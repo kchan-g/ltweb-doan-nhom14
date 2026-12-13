@@ -135,7 +135,9 @@ class BookingController extends Controller
         }
 
         $maDon = $noiDung;
-        if (preg_match('/CM[A-Z0-9]{8,20}/', $noiDung, $m)) {
+        if (preg_match('/CM\d{6}[A-Z0-9]{6}/', $noiDung, $m)) {
+            $maDon = $m[0];
+        } elseif (preg_match('/CM[A-Z0-9]{8,14}/', $noiDung, $m)) {
             $maDon = $m[0];
         }
 
