@@ -59,7 +59,7 @@ if (form) {
     const muonGiu = cb.checked;
 
     try {
-      const res = await fetch('api/giu-ghe.php', {
+      const res = await fetch('/api/giu-ghe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
         body: JSON.stringify({ suat_id: suatId, ghe_id: gheId, hanh_dong: muonGiu ? 'giu' : 'bo' }),
@@ -89,7 +89,7 @@ if (form) {
 
   async function dongBoSoDo() {
     try {
-      const res = await fetch(`api/so-do-ghe.php?suat_id=${suatId}`);
+      const res = await fetch(`/api/so-do-ghe?suat_id=${suatId}`);
       if (!res.ok) return;
       const data = await res.json();
       if (!data.thanh_cong || !Array.isArray(data.ghe)) return;
