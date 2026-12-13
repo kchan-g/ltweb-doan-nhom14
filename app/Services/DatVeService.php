@@ -311,6 +311,21 @@ class DatVeService
                 ->select(['v.ma_ve', 'v.gia_ve', 'g.ma_ghe'])
                 ->get();
 
+            $gasUrl = trim((string) env('GOOGLE_SCRIPT_MAIL_URL', ''));
+            if ($gasUrl !== '') {
+                $html = view('emails.ve-dien-tu', compact('don', 'dsVe'))->render();
+                $res = Http::timeout(8)->post($gasUrl, [
+                    'to'      => $don->email,
+                    'subject' => 'CI NÊ MA — Vé điện tử & Hóa đơn #' . $don->ma_don,
+                    'html'    => $html,
+                    'name'    => (string) env('MAIL_FROM_NAME', 'CI NE MA'),
+                ]);
+                if ($res->failed()) {
+                    \Log::warning('Google Script email failed', ['status' => $res->status(), 'body' => $res->body()]);
+                }
+                return;
+            }
+
             $resendKey = trim((string) env('RESEND_API_KEY', ''));
             if ($resendKey !== '') {
                 $html = view('emails.ve-dien-tu', compact('don', 'dsVe'))->render();
