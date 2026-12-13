@@ -62,9 +62,21 @@
             </div>
           </div>
 
-          <div class="eticket__footer">
+          <div class="eticket__footer flex-wrap gap-2">
             <span class="text-cm-muted">Đơn: <strong class="text-white">{{ $v->ma_don }}</strong></span>
-            <code class="small" style="color:var(--cm-orange);">{{ $choThanhToan ? 'CHỜ XÁC NHẬN' : $v->ma_ve }}</code>
+            @if($choThanhToan)
+              <div class="d-flex align-items-center gap-2 ms-auto">
+                <a href="{{ url('/thanh-toan-vietqr/' . $v->ma_don) }}" class="btn cm-btn-orange btn-sm py-0 px-2">
+                  Thanh toán VietQR
+                </a>
+                <form method="post" action="{{ url('/don-ve/' . $v->ma_don . '/huy') }}" class="m-0" onsubmit="return confirm('Hủy đơn #{{ $v->ma_don }} và trả lại ghế trống?');">
+                  @csrf
+                  <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">Hủy</button>
+                </form>
+              </div>
+            @else
+              <code class="small" style="color:var(--cm-orange);">{{ $v->ma_ve }}</code>
+            @endif
           </div>
         </article>
       @endforeach

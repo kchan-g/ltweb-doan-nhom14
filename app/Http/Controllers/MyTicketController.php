@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\DatVeService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class MyTicketController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, DatVeService $datVeService): View
     {
+        $datVeService->giaiPhongDonQuaHan();
+
         $dsVe = DB::table('ve as v')
             ->join('don_ve as dv', 'dv.id', '=', 'v.don_ve_id')
             ->join('suat_chieu as sc', 'sc.id', '=', 'v.suat_chieu_id')
