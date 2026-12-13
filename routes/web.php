@@ -49,6 +49,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/quan-tri/the-loai/{id}', [AdminController::class, 'updateGenre'])->whereNumber('id')->name('admin.genres.update');
     Route::delete('/quan-tri/the-loai/{id}', [AdminController::class, 'destroyGenre'])->whereNumber('id')->name('admin.genres.destroy');
     Route::post('/quan-tri/suat-chieu', [AdminController::class, 'storeShowtime'])->name('admin.showtimes.store');
+    Route::delete('/quan-tri/suat-chieu/{id}', [AdminController::class, 'destroyShowtime'])->whereNumber('id')->name('admin.showtimes.destroy');
     Route::post('/quan-tri/phong-chieu', [AdminController::class, 'storeRoom'])->name('admin.rooms.store');
     Route::post('/quan-tri/bo-cuc-ghe', [AdminController::class, 'saveSeatLayout'])->name('admin.seats.save');
 

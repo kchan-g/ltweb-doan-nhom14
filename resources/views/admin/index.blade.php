@@ -151,6 +151,7 @@
                 <th>Phòng</th>
                 <th>Giờ chiếu</th>
                 <th class="text-end">Giá</th>
+                <th class="text-end">Xóa</th>
               </tr>
             </thead>
             <tbody>
@@ -160,6 +161,13 @@
                   <td>{{ $sc->ten_phong }}</td>
                   <td>{{ date('H:i d/m', strtotime($sc->bat_dau)) }}</td>
                   <td class="text-end">{{ number_format($sc->gia_co_ban, 0, ',', '.') }} đ</td>
+                  <td class="text-end">
+                    <form method="post" action="{{ url('/quan-tri/suat-chieu/' . $sc->id) }}" class="d-inline" onsubmit="return confirm('Xóa suất chiếu này?');">
+                      @csrf
+                      @method('DELETE')
+                      <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">&times;</button>
+                    </form>
+                  </td>
                 </tr>
               @endforeach
             </tbody>

@@ -138,6 +138,20 @@ class AdminController extends Controller
         $batDau = Carbon::parse($data['ngay_chieu'] . ' ' . $data['gio_chieu'] . ':00');
         $ketThuc = (clone $batDau)->addMinutes((int) ($phim->thoi_luong ?? 120) + 15);
 
+        $trung = DB::table('suat_chieu')
+            ->where('phong_chieu_id', (int) $data['phong_chieu_id'])
+            ->where('trang_thai', '!=', 'da_ket_thuc')
+            ->where('bat_dau', '<', $ketThuc)
+            ->where('ket_thuc', '>', $batDau)
+            ->first();
+
+        if ($trung) {
+            return redirect('/quan-tri')->with(
+                'error',
+                'Phòng chiếu này đã có suất trùng hoặc giao thời gian (' . date('H:i', strtotime($trung->bat_dau)) . ' - ' . date('H:i d/m', strtotime($trung->ket_thuc)) . ').'
+            );
+        }
+
         DB::table('suat_chieu')->insert([
             'phim_id'        => (int) $data['phim_id'],
             'phong_chieu_id' => (int) $data['phong_chieu_id'],
@@ -148,6 +162,22 @@ class AdminController extends Controller
         ]);
 
         return redirect('/quan-tri')->with('success', 'Đã thêm suất chiếu mới lúc ' . $batDau->format('H:i d/m/Y') . '.');
+    }
+
+    public function destroyShowtime(int $id)
+    {
+        $this->authorizeAdmin();
+
+        try {
+            DB::table('suat_chieu')->where('id', $id)->delete();
+            return redirect('/quan-tri')->with('success', "Đã xóa suất chiếu #{$id}.");
+        } catch (QueryException $e) {
+            $driverCode = (int) ($e->errorInfo[1] ?? 0);
+            $msg = $driverCode === 1451
+                ? 'Không thể xóa suất chiếu này vì đã có vé hoặc đơn đặt liên quan (ràng buộc khóa ngoại 1451).'
+                : 'Lỗi khi xóa suất chiếu.';
+            return redirect('/quan-tri')->with('error', $msg);
+        }
     }
 
     public function saveSeatLayout(Request $request)
