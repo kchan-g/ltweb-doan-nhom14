@@ -37,13 +37,13 @@ class StatsController extends Controller
                 $join->on('d.id', '=', 'v.don_ve_id')
                     ->where('d.trang_thai', '=', 'da_thanh_toan');
             })
-            ->groupBy('sc.id', 'p.ten', 'pc.ten', 'pc.tong_ghe', 'sc.bat_dau')
+            ->groupBy('sc.id', 'p.ten', 'pc.id', 'pc.ten', 'sc.bat_dau')
             ->orderBy('sc.bat_dau')
             ->select([
                 'sc.id',
                 'p.ten as ten_phim',
                 'pc.ten as ten_phong',
-                'pc.tong_ghe',
+                DB::raw('(SELECT COUNT(*) FROM ghe g WHERE g.phong_chieu_id = pc.id) as tong_ghe'),
                 'sc.bat_dau',
                 DB::raw('COUNT(d.id) as so_ve_ban'),
                 DB::raw('COALESCE(SUM(CASE WHEN d.id IS NOT NULL THEN v.gia_ve ELSE 0 END), 0) as doanh_thu'),
