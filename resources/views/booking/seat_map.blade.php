@@ -193,5 +193,5 @@
 @endsection
 
 @push('scripts')
-<script type="module" src="{{ asset('js/chon-ghe.js') }}"></script>
+<script type="module" src="{{ asset('js/chon-ghe.js') }}?v={{ @filemtime(public_path('js/chon-ghe.js')) }}"></script>
 @endpush
