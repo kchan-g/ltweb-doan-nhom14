@@ -18,8 +18,18 @@ class StatsController extends Controller
         $tuNgay  = trim((string) $request->query('tu_ngay', ''));
         $denNgay = trim((string) $request->query('den_ngay', ''));
 
-        $tuDt  = preg_match('/^\d{4}-\d{2}-\d{2}$/', $tuNgay) ? $tuNgay . ' 00:00:00' : null;
-        $denDt = preg_match('/^\d{4}-\d{2}-\d{2}$/', $denNgay) ? $denNgay . ' 23:59:59' : null;
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tuNgay)) {
+            $tuNgay = '';
+        }
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $denNgay)) {
+            $denNgay = '';
+        }
+        if ($tuNgay !== '' && $denNgay !== '' && $tuNgay > $denNgay) {
+            [$tuNgay, $denNgay] = [$denNgay, $tuNgay];
+        }
+
+        $tuDt  = $tuNgay !== '' ? $tuNgay . ' 00:00:00' : null;
+        $denDt = $denNgay !== '' ? $denNgay . ' 23:59:59' : null;
 
         $applyOrderDateFilter = function ($query, string $alias = 'd') use ($tuDt, $denDt): void {
             if ($tuDt !== null) {

@@ -2,6 +2,28 @@
  * js/thong-ke.js — Vẽ biểu đồ Chart.js (Dark Cinema) cho trang thong-ke.php.
  */
 document.addEventListener('DOMContentLoaded', () => {
+  const tuInput = document.querySelector('#tu-ngay');
+  const denInput = document.querySelector('#den-ngay');
+  if (tuInput && denInput) {
+    const syncDateBounds = () => {
+      denInput.min = tuInput.value || '';
+      tuInput.max = denInput.value || '';
+    };
+    tuInput.addEventListener('change', () => {
+      if (denInput.value && tuInput.value && tuInput.value > denInput.value) {
+        denInput.value = tuInput.value;
+      }
+      syncDateBounds();
+    });
+    denInput.addEventListener('change', () => {
+      if (tuInput.value && denInput.value && denInput.value < tuInput.value) {
+        tuInput.value = denInput.value;
+      }
+      syncDateBounds();
+    });
+    syncDateBounds();
+  }
+
   if (typeof window.Chart !== 'function') return;
   const wrapper = document.querySelector('#charts-wrapper');
   if (!wrapper) return;

@@ -97,9 +97,15 @@ class AdminShowtimeAndMovieTest extends TestCase
 
         $this->assertSame(2, DB::table('suat_chieu')->count());
 
-        // Trang thống kê lọc theo khoảng ngày
+        // Trang thống kê lọc theo khoảng ngày (tự chuẩn hóa nếu từ ngày > đến ngày)
         $this->actingAs($admin)
             ->get('/thong-ke?tu_ngay=' . now()->format('Y-m-d') . '&den_ngay=' . now()->addDays(2)->format('Y-m-d'))
             ->assertStatus(200);
+
+        $this->actingAs($admin)
+            ->get('/thong-ke?tu_ngay=2026-12-13&den_ngay=2026-12-12')
+            ->assertStatus(200)
+            ->assertSee('value="2026-12-12"', false)
+            ->assertSee('value="2026-12-13"', false);
     }
 }
