@@ -148,7 +148,7 @@
           <h3 class="cm-footer__heading">Góc điện ảnh</h3>
           <ul class="list-unstyled cm-footer__links">
             <li><a href="{{ route('phim.index', ['trang_thai' => 'dang_chieu']) }}">Phim đang chiếu</a></li>
-            <li><a href="{{ route('phim.index', ['trang_thai' => 'sap_chieu']) }}">Phim sắp chiếu</a></li>
+            <li><a href="{{ route('phim.index') }}">Tất cả phim</a></li>
           </ul>
         </div>
 

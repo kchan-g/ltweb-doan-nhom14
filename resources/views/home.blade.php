@@ -113,7 +113,6 @@
         <h2 class="gx-section-title">Phim</h2>
         <div class="gx-tabs" role="tablist">
           <button type="button" class="gx-tab-btn is-active" data-gx-tab="dang-chieu" role="tab" aria-selected="true">Đang chiếu</button>
-          <button type="button" class="gx-tab-btn" data-gx-tab="sap-chieu" role="tab" aria-selected="false">Sắp chiếu</button>
         </div>
       </div>
       <a href="{{ route('phim.index') }}" class="btn btn-outline-primary btn-sm px-3">

@@ -15,8 +15,6 @@
          class="gx-tab-btn text-decoration-none {{ $trangThai === '' ? 'is-active' : '' }}">Tất cả</a>
       <a href="{{ route('phim.index', array_merge(request()->except('page'), ['trang_thai' => 'dang_chieu'])) }}"
          class="gx-tab-btn text-decoration-none {{ $trangThai === 'dang_chieu' ? 'is-active' : '' }}">Đang chiếu</a>
-      <a href="{{ route('phim.index', array_merge(request()->except('page'), ['trang_thai' => 'sap_chieu'])) }}"
-         class="gx-tab-btn text-decoration-none {{ $trangThai === 'sap_chieu' ? 'is-active' : '' }}">Sắp chiếu</a>
     </div>
   </div>
 
