@@ -63,6 +63,29 @@
     </div>
   </header>
 
+  @if(session('success') || session('error'))
+    <div class="container pt-3">
+      @if(session('success'))
+        <div class="alert alert-success cm-alert-rich mb-0" role="status">
+          <span class="cm-alert-rich__icon text-success"><i class="bi bi-check-circle-fill"></i></span>
+          <div>
+            <div class="fw-bold small text-uppercase text-success">Thành công</div>
+            <div class="small">{{ session('success') }}</div>
+          </div>
+        </div>
+      @endif
+      @if(session('error'))
+        <div class="alert alert-danger cm-alert-rich mb-0 mt-2" role="alert">
+          <span class="cm-alert-rich__icon text-danger"><i class="bi bi-exclamation-octagon-fill"></i></span>
+          <div>
+            <div class="fw-bold small text-uppercase text-danger">Có lỗi xảy ra</div>
+            <div class="small">{{ session('error') }}</div>
+          </div>
+        </div>
+      @endif
+    </div>
+  @endif
+
   @yield('content')
 
   <footer class="cm-footer mt-auto">
