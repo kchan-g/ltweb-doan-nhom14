@@ -1,0 +1,59 @@
+@baseUrl = http://127.0.0.1:8091
+
+### 1. Lấy sơ đồ ghế theo suất chiếu (query param)
+GET {{baseUrl}}/api/so-do-ghe?suat_id=4
+Accept: application/json
+
+### 2. Lấy sơ đồ ghế theo suất chiếu (RESTful path)
+GET {{baseUrl}}/api/suat-chieu/4/ghe
+Accept: application/json
+
+### 3. Giữ ghế tạm thời 10 phút (yêu cầu cookie phiên đã đăng nhập + X-CSRF-TOKEN)
+POST {{baseUrl}}/api/giu-ghe
+Content-Type: application/json
+Accept: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "suat_id": 4,
+  "ghe_id": 1,
+  "hanh_dong": "giu"
+}
+
+### 4. Bỏ giữ ghế
+DELETE {{baseUrl}}/api/giu-ghe
+Content-Type: application/json
+Accept: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "suat_id": 4,
+  "ghe_id": 1
+}
+
+### 5. Kiểm tra trạng thái thanh toán đơn VietQR
+GET {{baseUrl}}/api/kiem-tra-thanh-toan?ma_don=CM261213ABCDEF
+Accept: application/json
+
+### 6. Webhook SePay / VietQR xác nhận thanh toán tự động (miễn CSRF, xác thực Apikey)
+POST {{baseUrl}}/api/webhook-vietqr
+Content-Type: application/json
+Accept: application/json
+Authorization: Apikey thay-bang-chuoi-bi-mat-webhook
+
+{
+  "content": "CM261213ABCDEF",
+  "transferAmount": 65000,
+  "transferType": "in"
+}
+
+### 7. Soát vé QR tại cổng (yêu cầu phiên nhân viên soát vé / quản trị + X-CSRF-TOKEN)
+POST {{baseUrl}}/api/soat-ve
+Content-Type: application/json
+Accept: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "suat_id": 4,
+  "ma_ve": "VE-CM261213ABCDEF-1-ABCD"
+}

@@ -4,12 +4,24 @@
 
 @section('content')
 <main class="container py-4 pb-5">
-  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
     <div>
       <h1 class="h3 fw-bold text-uppercase mb-1">Thống Kê Doanh Thu &amp; Vé Bán</h1>
       <p class="small text-cm-muted mb-0">Chỉ tính các đơn hàng đã xác nhận thanh toán (<code>da_thanh_toan</code>).</p>
     </div>
-    <a href="{{ url('/quan-tri') }}" class="btn btn-outline-light btn-sm">Quay lại Quản trị</a>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <form method="get" action="{{ url('/thong-ke') }}" class="d-flex align-items-center gap-2 flex-wrap">
+        <label for="tu-ngay" class="small text-cm-muted">Từ:</label>
+        <input type="date" id="tu-ngay" name="tu_ngay" value="{{ $tuNgay ?? '' }}" class="form-control form-control-sm" style="width:auto;">
+        <label for="den-ngay" class="small text-cm-muted">Đến:</label>
+        <input type="date" id="den-ngay" name="den_ngay" value="{{ $denNgay ?? '' }}" class="form-control form-control-sm" style="width:auto;">
+        <button type="submit" class="btn cm-btn-orange btn-sm">Lọc</button>
+        @if(!empty($tuNgay) || !empty($denNgay))
+          <a href="{{ url('/thong-ke') }}" class="btn btn-outline-light btn-sm">Đặt lại</a>
+        @endif
+      </form>
+      <a href="{{ url('/quan-tri') }}" class="btn btn-outline-light btn-sm">Quay lại Quản trị</a>
+    </div>
   </div>
 
   <div class="row g-3 mb-4">

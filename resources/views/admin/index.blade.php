@@ -292,7 +292,21 @@
               <td>{{ $p->ten_the_loai }}</td>
               <td>{{ $p->thoi_luong }} phút</td>
               <td>{{ date('d/m/Y', strtotime($p->ngay_khoi_chieu)) }}</td>
-              <td class="text-end">
+              <td class="text-end text-nowrap">
+                <button type="button"
+                        class="btn btn-outline-warning btn-sm py-0 px-2 me-1 btn-edit-movie"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modal-sua-phim"
+                        data-id="{{ $p->id }}"
+                        data-ten="{{ $p->ten }}"
+                        data-the-loai="{{ $p->the_loai_id }}"
+                        data-dao-dien="{{ $p->dao_dien }}"
+                        data-dien-vien="{{ $p->dien_vien }}"
+                        data-thoi-luong="{{ $p->thoi_luong }}"
+                        data-do-tuoi="{{ $p->do_tuoi }}"
+                        data-ngay-kc="{{ $p->ngay_khoi_chieu }}"
+                        data-trang-thai="{{ $p->trang_thai }}"
+                        data-mo-ta="{{ $p->mo_ta }}">Sửa</button>
                 <form method="post" action="{{ url('/quan-tri/phim/' . $p->id) }}" class="d-inline" onsubmit="return confirm('Xóa phim này?');">
                   @csrf
                   @method('DELETE')
@@ -305,6 +319,135 @@
       </table>
     </div>
   </section>
+
+  {{-- Quản lý Thể loại (Danh mục) --}}
+  <section class="cm-panel mt-4">
+    <h2 class="h5 fw-bold text-uppercase mb-3" style="color:var(--cm-orange);">Quản Lý Thể Loại (Danh Mục)</h2>
+    <form method="post" action="{{ url('/quan-tri/the-loai') }}" class="row g-2 align-items-end mb-3">
+      @csrf
+      <div class="col-md-4">
+        <label for="genre-name" class="form-label small fw-semibold">Tên thể loại mới</label>
+        <input type="text" id="genre-name" name="ten" class="form-control form-control-sm" placeholder="VD: Khoa học viễn tưởng" required>
+      </div>
+      <div class="col-md-5">
+        <label for="genre-desc" class="form-label small fw-semibold">Mô tả ngắn</label>
+        <input type="text" id="genre-desc" name="mo_ta" class="form-control form-control-sm">
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn cm-btn-orange btn-sm w-100">Thêm Thể Loại</button>
+      </div>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-dark table-sm align-middle mb-0 small">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tên thể loại</th>
+            <th>Slug</th>
+            <th class="text-end">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach($theLoai as $tl)
+            <tr>
+              <td>{{ $tl->id }}</td>
+              <td>
+                <form method="post" action="{{ url('/quan-tri/the-loai/' . $tl->id) }}" class="d-flex gap-2 align-items-center">
+                  @csrf
+                  @method('PUT')
+                  <input type="text" name="ten" value="{{ $tl->ten }}" class="form-control form-control-sm" style="max-width:220px;" required>
+                  <button type="submit" class="btn btn-outline-warning btn-sm py-0 px-2">Lưu</button>
+                </form>
+              </td>
+              <td class="text-cm-muted"><code>{{ $tl->slug }}</code></td>
+              <td class="text-end">
+                <form method="post" action="{{ url('/quan-tri/the-loai/' . $tl->id) }}" class="d-inline" onsubmit="return confirm('Xóa thể loại {{ $tl->ten }}?');">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">Xóa</button>
+                </form>
+              </td>
+            </tr>
+          @endforeach
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {{-- Modal Sửa Phim --}}
+  <div class="modal fade" id="modal-sua-phim" tabindex="-1" aria-labelledby="modalSuaPhimLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content bg-dark text-white border border-secondary">
+        <div class="modal-header border-secondary">
+          <h3 class="modal-title h5 fw-bold text-uppercase" id="modalSuaPhimLabel" style="color:var(--cm-orange);">Cập Nhật Thông Tin Phim</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <form method="post" id="form-sua-phim" enctype="multipart/form-data">
+          @csrf
+          @method('PUT')
+          <div class="modal-body row g-3">
+            <div class="col-md-8">
+              <label for="edit-ten" class="form-label small fw-semibold">Tên phim</label>
+              <input type="text" id="edit-ten" name="ten" class="form-control form-control-sm" required>
+            </div>
+            <div class="col-md-4">
+              <label for="edit-do-tuoi" class="form-label small fw-semibold">Độ tuổi</label>
+              <select id="edit-do-tuoi" name="do_tuoi" class="form-select form-select-sm">
+                @foreach(['P', 'K', 'T13', 'T16', 'T18'] as $age)
+                  <option value="{{ $age }}">{{ $age }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="edit-the-loai" class="form-label small fw-semibold">Thể loại</label>
+              <select id="edit-the-loai" name="the_loai_id" class="form-select form-select-sm" required>
+                @foreach($theLoai as $tl)
+                  <option value="{{ $tl->id }}">{{ $tl->ten }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="edit-thoi-luong" class="form-label small fw-semibold">Thời lượng (phút)</label>
+              <input type="number" id="edit-thoi-luong" name="thoi_luong" class="form-control form-control-sm" min="15" max="360" required>
+            </div>
+            <div class="col-md-4">
+              <label for="edit-trang-thai" class="form-label small fw-semibold">Trạng thái</label>
+              <select id="edit-trang-thai" name="trang_thai" class="form-select form-select-sm">
+                <option value="dang_chieu">Đang chiếu</option>
+                <option value="sap_chieu">Sắp chiếu</option>
+                <option value="ngung_chieu">Ngừng chiếu</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="edit-dao-dien" class="form-label small fw-semibold">Đạo diễn</label>
+              <input type="text" id="edit-dao-dien" name="dao_dien" class="form-control form-control-sm" required>
+            </div>
+            <div class="col-md-6">
+              <label for="edit-ngay-kc" class="form-label small fw-semibold">Ngày khởi chiếu</label>
+              <input type="date" id="edit-ngay-kc" name="ngay_khoi_chieu" class="form-control form-control-sm" required>
+            </div>
+            <div class="col-12">
+              <label for="edit-dien-vien" class="form-label small fw-semibold">Diễn viên</label>
+              <input type="text" id="edit-dien-vien" name="dien_vien" class="form-control form-control-sm">
+            </div>
+            <div class="col-12">
+              <label for="edit-poster" class="form-label small fw-semibold">Đổi poster (để trống nếu giữ nguyên)</label>
+              <input type="file" id="edit-poster" name="poster_file" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp">
+            </div>
+            <div class="col-12">
+              <label for="edit-mo-ta" class="form-label small fw-semibold">Nội dung phim</label>
+              <textarea id="edit-mo-ta" name="mo_ta" rows="3" class="form-control form-control-sm"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Hủy</button>
+            <button type="submit" class="btn cm-btn-orange btn-sm px-4">Lưu Thay Đổi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 </main>
 @endsection
 
@@ -409,6 +552,23 @@
   form?.addEventListener('submit', () => renderGrid());
 
   initGrid(true);
+
+  const editForm = document.getElementById('form-sua-phim');
+  document.querySelectorAll('.btn-edit-movie').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!editForm) return;
+      editForm.action = `/quan-tri/phim/${btn.dataset.id}`;
+      document.getElementById('edit-ten').value = btn.dataset.ten || '';
+      document.getElementById('edit-the-loai').value = btn.dataset.theLoai || '';
+      document.getElementById('edit-dao-dien').value = btn.dataset.daoDien || '';
+      document.getElementById('edit-dien-vien').value = btn.dataset.dienVien || '';
+      document.getElementById('edit-thoi-luong').value = btn.dataset.thoiLuong || 120;
+      document.getElementById('edit-do-tuoi').value = btn.dataset.doTuoi || 'P';
+      document.getElementById('edit-ngay-kc').value = btn.dataset.ngayKc || '';
+      document.getElementById('edit-trang-thai').value = btn.dataset.trangThai || 'dang_chieu';
+      document.getElementById('edit-mo-ta').value = btn.dataset.moTa || '';
+    });
+  });
 })();
 </script>
 @endpush

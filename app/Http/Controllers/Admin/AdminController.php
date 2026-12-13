@@ -266,4 +266,122 @@ class AdminController extends Controller
 
         return redirect('/quan-tri')->with('success', 'Đã tạo phòng "' . $data['ten'] . '" với ' . $tongGhe . ' ghế tự động.');
     }
+
+    public function updateMovie(Request $request, int $id)
+    {
+        $this->authorizeAdmin();
+
+        $data = $request->validate([
+            'ten'             => ['required', 'string', 'min:2', 'max:180'],
+            'dao_dien'        => ['required', 'string', 'max:120'],
+            'dien_vien'       => ['nullable', 'string', 'max:255'],
+            'the_loai_id'     => ['required', 'integer', 'exists:the_loai,id'],
+            'thoi_luong'      => ['required', 'integer', 'min:15', 'max:360'],
+            'do_tuoi'         => ['required', 'in:P,K,T13,T16,T18'],
+            'ngay_khoi_chieu' => ['required', 'date'],
+            'trang_thai'      => ['required', 'in:dang_chieu,sap_chieu,ngung_chieu'],
+            'mo_ta'           => ['nullable', 'string', 'max:3000'],
+            'poster_file'     => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $phim = DB::table('phim')->where('id', $id)->first();
+        if (!$phim) {
+            return redirect('/quan-tri')->with('error', 'Không tìm thấy phim cần sửa.');
+        }
+
+        $posterPath = $phim->poster;
+        if ($request->hasFile('poster_file')) {
+            $file = $request->file('poster_file');
+            $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+            $safeName = 'poster_' . date('Ymd_His') . '_' . Str::random(8) . '.' . $ext;
+            $dest = public_path('img/uploads');
+            if (!is_dir($dest)) {
+                mkdir($dest, 0755, true);
+            }
+            $file->move($dest, $safeName);
+            $posterPath = 'img/uploads/' . $safeName;
+        }
+
+        DB::table('phim')->where('id', $id)->update([
+            'the_loai_id'     => (int) $data['the_loai_id'],
+            'ten'             => $data['ten'],
+            'dao_dien'        => $data['dao_dien'],
+            'dien_vien'       => $data['dien_vien'] ?? '',
+            'thoi_luong'      => (int) $data['thoi_luong'],
+            'do_tuoi'         => $data['do_tuoi'],
+            'ngay_khoi_chieu' => $data['ngay_khoi_chieu'],
+            'trang_thai'      => $data['trang_thai'],
+            'poster'          => $posterPath,
+            'mo_ta'           => $data['mo_ta'] ?? '',
+            'updated_at'      => now(),
+        ]);
+
+        return redirect('/quan-tri')->with('success', 'Đã cập nhật phim "' . $data['ten'] . '".');
+    }
+
+    public function storeGenre(Request $request)
+    {
+        $this->authorizeAdmin();
+
+        $data = $request->validate([
+            'ten'   => ['required', 'string', 'min:2', 'max:100'],
+            'mo_ta' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $baseSlug = Str::slug($data['ten']) ?: 'the-loai';
+        $slug = $baseSlug;
+        $i = 2;
+        while (DB::table('the_loai')->where('slug', $slug)->exists()) {
+            $slug = $baseSlug . '-' . $i++;
+        }
+
+        DB::table('the_loai')->insert([
+            'ten'   => $data['ten'],
+            'slug'  => $slug,
+            'mo_ta' => $data['mo_ta'] ?? '',
+        ]);
+
+        return redirect('/quan-tri')->with('success', 'Đã thêm thể loại "' . $data['ten'] . '".');
+    }
+
+    public function updateGenre(Request $request, int $id)
+    {
+        $this->authorizeAdmin();
+
+        $data = $request->validate([
+            'ten'   => ['required', 'string', 'min:2', 'max:100'],
+            'mo_ta' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $baseSlug = Str::slug($data['ten']) ?: 'the-loai';
+        $slug = $baseSlug;
+        $i = 2;
+        while (DB::table('the_loai')->where('slug', $slug)->where('id', '!=', $id)->exists()) {
+            $slug = $baseSlug . '-' . $i++;
+        }
+
+        DB::table('the_loai')->where('id', $id)->update([
+            'ten'   => $data['ten'],
+            'slug'  => $slug,
+            'mo_ta' => $data['mo_ta'] ?? '',
+        ]);
+
+        return redirect('/quan-tri')->with('success', 'Đã cập nhật thể loại "' . $data['ten'] . '".');
+    }
+
+    public function destroyGenre(int $id)
+    {
+        $this->authorizeAdmin();
+
+        try {
+            DB::table('the_loai')->where('id', $id)->delete();
+            return redirect('/quan-tri')->with('success', "Đã xóa thể loại #{$id}.");
+        } catch (QueryException $e) {
+            $driverCode = (int) ($e->errorInfo[1] ?? 0);
+            $msg = $driverCode === 1451
+                ? 'Không thể xóa thể loại này vì đang có phim thuộc thể loại đó (ràng buộc khóa ngoại 1451).'
+                : 'Lỗi khi xóa thể loại.';
+            return redirect('/quan-tri')->with('error', $msg);
+        }
+    }
 }
