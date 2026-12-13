@@ -39,8 +39,8 @@ require __DIR__ . '/inc/header.php';
 <main class="container py-4">
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
     <div>
-      <h1 class="h3 fw-bold mb-1">Thống kê doanh thu &amp; Lấp đầy rạp</h1>
-      <p class="text-muted mb-0">Số liệu tổng hợp theo suất chiếu, hạng ghế và danh sách khách đã vào cửa.</p>
+      <h1 class="gx-section-title mb-1">Thống Kê Doanh Thu &amp; Lấp Đầy Rạp</h1>
+      <p class="text-cm-muted small mb-0">Số liệu tổng hợp đơn đã thanh toán theo suất chiếu, hạng ghế và danh sách khách vào cửa.</p>
     </div>
 
     <form method="get" action="thong-ke.php" class="d-flex gap-2 align-items-center flex-wrap">
@@ -48,7 +48,7 @@ require __DIR__ . '/inc/header.php';
       <input id="tu-ngay" type="date" name="tu_ngay" value="<?= e($tuNgay) ?>" class="form-control form-control-sm" style="width:auto;">
       <label for="den-ngay" class="small fw-semibold">Đến:</label>
       <input id="den-ngay" type="date" name="den_ngay" value="<?= e($denNgay) ?>" class="form-control form-control-sm" style="width:auto;">
-      <button type="submit" class="btn btn-primary btn-sm">Lọc</button>
+      <button type="submit" class="btn cm-btn-orange btn-sm">Lọc</button>
     </form>
   </div>
 
@@ -89,7 +89,7 @@ require __DIR__ . '/inc/header.php';
     <h2 class="h5 fw-bold mb-3">Chi tiết từng suất chiếu</h2>
     <div class="table-responsive">
       <table class="table table-sm table-bordered align-middle mb-0">
-        <thead class="table-light">
+        <thead class="table-dark">
           <tr><th>Suất chiếu</th><th>Phim</th><th>Phòng</th><th class="text-end">Vé bán / Tổng</th><th class="text-end">Lấp đầy</th><th class="text-end">Đã soát</th><th class="text-end">Doanh thu</th></tr>
         </thead>
         <tbody>
@@ -117,7 +117,7 @@ require __DIR__ . '/inc/header.php';
     <h2 class="h5 fw-bold mb-3">Danh sách khách đã vào cửa</h2>
     <div class="table-responsive">
       <table class="table table-sm table-bordered align-middle mb-0">
-        <thead class="table-light">
+        <thead class="table-dark">
           <tr><th>Thời gian vào</th><th>Khách hàng</th><th>Phim / Suất</th><th>Ghế</th><th>Mã vé</th></tr>
         </thead>
         <tbody>

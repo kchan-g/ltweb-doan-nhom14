@@ -209,13 +209,14 @@ class KhoRap
 
         $sqlSuat = "SELECT sc.id, sc.bat_dau, p.ten AS ten_phim, pc.ten AS ten_phong,
                            (SELECT COUNT(*) FROM ghe g WHERE g.phong_chieu_id = pc.id) AS tong_ghe,
-                           COUNT(v.id) AS so_ve_ban,
-                           SUM(CASE WHEN v.da_soat_luc IS NOT NULL THEN 1 ELSE 0 END) AS so_da_soat,
-                           COALESCE(SUM(v.gia_ve), 0) AS doanh_thu
+                           COUNT(dv.id) AS so_ve_ban,
+                           SUM(CASE WHEN dv.id IS NOT NULL AND v.da_soat_luc IS NOT NULL THEN 1 ELSE 0 END) AS so_da_soat,
+                           COALESCE(SUM(CASE WHEN dv.id IS NOT NULL THEN v.gia_ve ELSE 0 END), 0) AS doanh_thu
                     FROM suat_chieu sc
                     JOIN phim p ON p.id = sc.phim_id
                     JOIN phong_chieu pc ON pc.id = sc.phong_chieu_id
                     LEFT JOIN ve v ON v.suat_chieu_id = sc.id
+                    LEFT JOIN don_ve dv ON dv.id = v.don_ve_id AND dv.trang_thai = 'da_thanh_toan'
                     WHERE sc.bat_dau BETWEEN ? AND ?
                     GROUP BY sc.id, sc.bat_dau, p.ten, pc.ten, pc.id
                     ORDER BY sc.bat_dau ASC";
@@ -224,11 +225,12 @@ class KhoRap
         $theoSuat = $st->fetchAll();
 
         $sqlHang = "SELECT hv.id, hv.ten, hv.ma_mau,
-                           COUNT(v.id) AS so_ve,
-                           COALESCE(SUM(v.gia_ve), 0) AS doanh_thu
+                           COUNT(dv.id) AS so_ve,
+                           COALESCE(SUM(CASE WHEN dv.id IS NOT NULL THEN v.gia_ve ELSE 0 END), 0) AS doanh_thu
                     FROM hang_ve hv
                     LEFT JOIN ghe g ON g.hang_ve_id = hv.id
                     LEFT JOIN ve v ON v.ghe_id = g.id
+                    LEFT JOIN don_ve dv ON dv.id = v.don_ve_id AND dv.trang_thai = 'da_thanh_toan'
                     LEFT JOIN suat_chieu sc ON sc.id = v.suat_chieu_id AND sc.bat_dau BETWEEN ? AND ?
                     WHERE v.id IS NULL OR sc.id IS NOT NULL
                     GROUP BY hv.id, hv.ten, hv.ma_mau
