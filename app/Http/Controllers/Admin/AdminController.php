@@ -145,8 +145,6 @@ class AdminController extends Controller
             'ket_thuc'       => $ketThuc,
             'gia_co_ban'     => (int) $data['gia_co_ban'],
             'trang_thai'     => 'dang_mo',
-            'created_at'     => now(),
-            'updated_at'     => now(),
         ]);
 
         return redirect('/quan-tri')->with('success', 'Đã thêm suất chiếu mới lúc ' . $batDau->format('H:i d/m/Y') . '.');
