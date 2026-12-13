@@ -42,7 +42,30 @@
             </a>
           </li>
           @auth
-            <li><a href="#lich-chieu" class="cm-nav__link">Vé của tôi</a></li>
+            <li>
+              <a href="{{ route('tickets.index') }}" class="cm-nav__link {{ request()->routeIs('tickets.*') ? 'is-active' : '' }}">
+                Vé của tôi
+              </a>
+            </li>
+            @if(in_array(auth()->user()->vai_tro, ['quan_tri', 'ban_to_chuc', 'nhan_vien_soat_ve'], true))
+              <li>
+                <a href="{{ route('checkin.index') }}" class="cm-nav__link {{ request()->routeIs('checkin.*') ? 'is-active' : '' }}">
+                  Soát vé QR
+                </a>
+              </li>
+            @endif
+            @if(in_array(auth()->user()->vai_tro, ['quan_tri', 'ban_to_chuc'], true))
+              <li>
+                <a href="{{ route('admin.index') }}" class="cm-nav__link {{ request()->routeIs('admin.index') ? 'is-active' : '' }}">
+                  Quản trị
+                </a>
+              </li>
+              <li>
+                <a href="{{ route('admin.stats') }}" class="cm-nav__link {{ request()->routeIs('admin.stats') ? 'is-active' : '' }}">
+                  Thống kê
+                </a>
+              </li>
+            @endif
           @endauth
         </ul>
       </nav>
@@ -52,12 +75,17 @@
           <span class="cm-lang-dot"></span> VIE
         </span>
         @guest
-          <a href="{{ route('home') }}#lich-chieu" class="btn btn-outline-light btn-sm">Đặt vé</a>
+          <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">Đăng nhập</a>
+          <a href="{{ route('register') }}" class="btn cm-btn-orange btn-sm">Đăng ký</a>
         @else
-          <span class="cm-user-pill d-none d-md-inline-flex align-items-center gap-2">
+          <a href="{{ route('password.edit') }}" class="cm-user-pill d-none d-md-inline-flex align-items-center gap-2 text-decoration-none">
             <span class="cm-user-pill__avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
             <span>{{ auth()->user()->name }}</span>
-          </span>
+          </a>
+          <form method="post" action="{{ route('logout') }}" class="m-0">
+            @csrf
+            <button type="submit" class="btn btn-outline-light btn-sm">Đăng xuất</button>
+          </form>
         @endguest
       </div>
     </div>
