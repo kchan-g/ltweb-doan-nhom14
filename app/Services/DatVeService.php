@@ -311,6 +311,27 @@ class DatVeService
                 ->select(['v.ma_ve', 'v.gia_ve', 'g.ma_ghe'])
                 ->get();
 
+            $resendKey = trim((string) env('RESEND_API_KEY', ''));
+            if ($resendKey !== '') {
+                $html = view('emails.ve-dien-tu', compact('don', 'dsVe'))->render();
+                $fromEmail = trim((string) env('RESEND_FROM_EMAIL', 'onboarding@resend.dev'));
+                $fromName = trim((string) env('MAIL_FROM_NAME', 'CI NE MA'));
+                $from = $fromName !== '' ? "{$fromName} <{$fromEmail}>" : $fromEmail;
+
+                $res = Http::timeout(5)
+                    ->withToken($resendKey)
+                    ->post('https://api.resend.com/emails', [
+                        'from'    => $from,
+                        'to'      => [$don->email],
+                        'subject' => 'CI NÊ MA — Vé điện tử & Hóa đơn #' . $don->ma_don,
+                        'html'    => $html,
+                    ]);
+                if ($res->failed()) {
+                    \Log::warning('Resend email failed', ['status' => $res->status(), 'body' => $res->body()]);
+                }
+                return;
+            }
+
             $brevoKey = trim((string) env('BREVO_API_KEY', ''));
             if ($brevoKey !== '') {
                 $html = view('emails.ve-dien-tu', compact('don', 'dsVe'))->render();
