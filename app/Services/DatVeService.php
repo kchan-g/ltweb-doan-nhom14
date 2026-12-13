@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Mail\VeDienTuMail;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
@@ -309,6 +310,26 @@ class DatVeService
                 ->orderBy('g.so_cot')
                 ->select(['v.ma_ve', 'v.gia_ve', 'g.ma_ghe'])
                 ->get();
+
+            $brevoKey = trim((string) env('BREVO_API_KEY', ''));
+            if ($brevoKey !== '') {
+                $html = view('emails.ve-dien-tu', compact('don', 'dsVe'))->render();
+                Http::timeout(5)
+                    ->withHeaders([
+                        'api-key'      => $brevoKey,
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->post('https://api.brevo.com/v3/smtp/email', [
+                        'sender'      => [
+                            'name'  => (string) env('MAIL_FROM_NAME', 'CI NE MA'),
+                            'email' => (string) env('MAIL_FROM_ADDRESS', 'dhhelo01@gmail.com'),
+                        ],
+                        'to'          => [['email' => $don->email, 'name' => $don->ten_khach]],
+                        'subject'     => 'CI NÊ MA — Vé điện tử & Hóa đơn #' . $don->ma_don,
+                        'htmlContent' => $html,
+                    ]);
+                return;
+            }
 
             Mail::to($don->email)->send(new VeDienTuMail($don, $dsVe));
         } catch (\Throwable $e) {
