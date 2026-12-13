@@ -71,7 +71,7 @@
         <div class="col-6 col-md-4 col-lg-3">
           <article class="gx-movie-card">
             <div class="gx-poster-wrap">
-              <img src="{{ asset($p->poster ?: '') }}" alt="Poster {{ $p->ten }}" class="gx-poster-img" loading="lazy">
+              <img src="{{ \App\Support\AssetHelper::url($p->poster) }}" alt="Poster {{ $p->ten }}" class="gx-poster-img" loading="lazy">
               <span class="gx-age-badge gx-age-badge--{{ $p->do_tuoi }}">{{ $p->do_tuoi }}</span>
               <span class="gx-duration-badge"><i class="bi bi-clock me-1"></i>{{ $p->thoi_luong }}p</span>
               <div class="gx-poster-overlay">

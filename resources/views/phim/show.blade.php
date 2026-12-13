@@ -4,7 +4,7 @@
 
 @section('content')
 <section class="gx-detail-hero">
-  <div class="gx-detail-hero__bg" style="background-image:url('{{ asset($phim->poster ?: '') }}');"></div>
+  <div class="gx-detail-hero__bg" style="background-image:url('{{ \App\Support\AssetHelper::url($phim->poster) }}');"></div>
   <div class="container gx-detail-hero__content">
     <nav aria-label="Breadcrumb" class="small text-cm-muted mb-3">
       <a href="{{ route('home') }}" class="text-cm-muted text-decoration-none">Trang chủ</a> /
@@ -14,7 +14,7 @@
 
     <div class="row g-4 align-items-center">
       <div class="col-md-3 col-sm-5">
-        <img src="{{ asset($phim->poster ?: '') }}" alt="Poster {{ $phim->ten }}"
+        <img src="{{ \App\Support\AssetHelper::url($phim->poster) }}" alt="Poster {{ $phim->ten }}"
              class="img-fluid rounded-3 shadow-lg w-100 border border-secondary"
              style="aspect-ratio:2/3;object-fit:cover;">
       </div>

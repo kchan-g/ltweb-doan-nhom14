@@ -58,7 +58,7 @@
     {{-- CỘT TRÁI: Thông tin phim & đổi suất chiếu nhanh --}}
     <aside class="cm-panel cinema-col-info">
       <div class="d-flex gap-3 align-items-start mb-3">
-        <img src="{{ $suat->poster ? asset($suat->poster) : '' }}" alt="Poster {{ $suat->ten_phim }}"
+        <img src="{{ \App\Support\AssetHelper::url($suat->poster) }}" alt="Poster {{ $suat->ten_phim }}"
              class="rounded border border-secondary flex-shrink-0" width="76" height="112" style="object-fit:cover;">
         <div>
           <span class="cm-age-tag mb-1">{{ $suat->do_tuoi }}</span>
@@ -132,7 +132,7 @@
         </div>
       </div>
 
-      <div class="seat-legend" aria-label="Chú thích màu ghế">
+      <div class="seat-legend" role="group" aria-label="Chú thích màu ghế">
         <span class="seat-legend__item"><span class="seat-legend__swatch seat-legend__swatch--std" aria-hidden="true"></span> Standard</span>
         <span class="seat-legend__item"><span class="seat-legend__swatch seat-legend__swatch--vip" aria-hidden="true"></span> VIP</span>
         <span class="seat-legend__item"><span class="seat-legend__swatch seat-legend__swatch--doi" aria-hidden="true"></span> Ghế đôi</span>

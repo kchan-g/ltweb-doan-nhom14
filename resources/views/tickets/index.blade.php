@@ -30,7 +30,7 @@
         @endphp
         <article class="eticket">
           <div class="eticket__header">
-            <span class="fw-bold small text-truncate text-uppercase">{{ $v->ten_phim }}</span>
+            <h2 class="fw-bold small text-truncate text-uppercase mb-0">{{ $v->ten_phim }}</h2>
             @if($choThanhToan)
               <span class="badge bg-warning text-dark">Chờ thanh toán</span>
             @else
@@ -46,7 +46,7 @@
                 Quét VietQR để mở khóa vé
               </div>
             @else
-              <div class="eticket__qr" data-qr-code="{{ $v->ma_ve }}" aria-label="Mã QR vé {{ $v->ma_ghe }}"></div>
+              <div class="eticket__qr" data-qr-code="{{ $v->ma_ve }}" role="img" aria-label="Mã QR vé {{ $v->ma_ghe }}"></div>
             @endif
             <div class="flex-grow-1">
               <div class="small text-cm-muted">{{ $v->ten_phong }}</div>

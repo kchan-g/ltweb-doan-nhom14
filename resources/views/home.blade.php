@@ -10,7 +10,7 @@
       @foreach($heroSlides as $idx => $slide)
         <div class="carousel-item {{ $idx === 0 ? 'active' : '' }}">
           <div class="cm-hero__slide">
-            <div class="cm-hero__bg" style="background-image:url('{{ asset($slide->poster ?: '') }}');"></div>
+            <div class="cm-hero__bg" style="background-image:url('{{ \App\Support\AssetHelper::url($slide->poster) }}');"></div>
             <div class="cm-hero__overlay"></div>
             <div class="container cm-hero__content">
               <div class="row align-items-center">
@@ -63,7 +63,7 @@
           <a href="{{ route('phim.show', $hp->id) }}" class="cm-hot-card">
             <span class="cm-hot-card__rank" aria-hidden="true">{{ $rankIdx + 1 }}</span>
             <div class="cm-hot-card__poster">
-              <img src="{{ asset($hp->poster ?: '') }}" alt="{{ $hp->ten }}" loading="lazy">
+              <img src="{{ \App\Support\AssetHelper::url($hp->poster) }}" alt="{{ $hp->ten }}" loading="lazy">
             </div>
             <div class="cm-hot-card__title">{{ $hp->ten }}</div>
           </a>
@@ -112,7 +112,7 @@
       <div class="d-flex align-items-center flex-wrap gap-4">
         <h2 class="gx-section-title">Phim</h2>
         <div class="gx-tabs" role="tablist">
-          <button type="button" class="gx-tab-btn is-active" data-gx-tab="dang-chieu" role="tab" aria-selected="true">Đang chiếu</button>
+          <button type="button" id="gx-tab-dang-chieu" class="gx-tab-btn is-active" data-gx-tab="dang-chieu" role="tab" aria-selected="true" aria-controls="gx-panel-dang-chieu">Đang chiếu</button>
         </div>
       </div>
       <a href="{{ route('phim.index') }}" class="btn btn-outline-primary btn-sm px-3">
@@ -120,12 +120,12 @@
       </a>
     </div>
 
-    <div id="gx-panel-dang-chieu" class="row g-3 g-md-4">
+    <div id="gx-panel-dang-chieu" class="row g-3 g-md-4" role="tabpanel" aria-labelledby="gx-tab-dang-chieu">
       @foreach($phimDangChieu as $p)
         <div class="col-6 col-md-4 col-lg-3">
           <article class="gx-movie-card">
             <div class="gx-poster-wrap">
-              <img src="{{ asset($p->poster ?: '') }}" alt="Poster {{ $p->ten }}" class="gx-poster-img" loading="lazy">
+              <img src="{{ \App\Support\AssetHelper::url($p->poster) }}" alt="Poster {{ $p->ten }}" class="gx-poster-img" loading="lazy">
               <span class="gx-age-badge gx-age-badge--{{ $p->do_tuoi }}">{{ $p->do_tuoi }}</span>
               <span class="gx-duration-badge"><i class="bi bi-clock me-1"></i>{{ $p->thoi_luong }}p</span>
               <div class="gx-poster-overlay">
@@ -146,12 +146,12 @@
       @endforeach
     </div>
 
-    <div id="gx-panel-sap-chieu" class="row g-3 g-md-4 d-none">
+    <div id="gx-panel-sap-chieu" class="row g-3 g-md-4 d-none" role="tabpanel" aria-labelledby="gx-tab-sap-chieu">
       @forelse($phimSapChieu as $p)
         <div class="col-6 col-md-4 col-lg-3">
           <article class="gx-movie-card">
             <div class="gx-poster-wrap">
-              <img src="{{ asset($p->poster ?: '') }}" alt="Poster {{ $p->ten }}" class="gx-poster-img" loading="lazy">
+              <img src="{{ \App\Support\AssetHelper::url($p->poster) }}" alt="Poster {{ $p->ten }}" class="gx-poster-img" loading="lazy">
               <span class="gx-age-badge gx-age-badge--{{ $p->do_tuoi }}">{{ $p->do_tuoi }}</span>
               <span class="gx-duration-badge">{{ date('d/m', strtotime($p->ngay_khoi_chieu)) }}</span>
               <div class="gx-poster-overlay">
@@ -202,7 +202,7 @@
         @foreach($theoPhim as $p)
           <article class="cm-movie-row">
             <a href="{{ route('phim.show', $p['phim_id']) }}" class="flex-shrink-0">
-              <img src="{{ asset($p['poster'] ?: '') }}" alt="Poster {{ $p['ten_phim'] }}" class="cm-poster" width="115" height="168">
+              <img src="{{ \App\Support\AssetHelper::url($p['poster'] ?? '') }}" alt="Poster {{ $p['ten_phim'] }}" class="cm-poster" width="115" height="168">
             </a>
             <div class="flex-grow-1">
               <div class="d-flex align-items-center gap-2 flex-wrap mb-1">

@@ -71,7 +71,7 @@
       </nav>
 
       <div class="d-flex align-items-center gap-2">
-        <span class="cm-lang-pill d-none d-sm-inline-flex align-items-center gap-1" aria-label="Ngôn ngữ Tiếng Việt">
+        <span class="cm-lang-pill d-none d-sm-inline-flex align-items-center gap-1" title="Ngôn ngữ Tiếng Việt">
           <span class="cm-lang-dot"></span> VIE
         </span>
         @guest
@@ -136,7 +136,7 @@
         </div>
 
         <div class="col-lg-2 col-md-6 col-6">
-          <h3 class="cm-footer__heading">Giới thiệu</h3>
+          <h2 class="cm-footer__heading">Giới thiệu</h2>
           <ul class="list-unstyled cm-footer__links">
             <li><a href="{{ route('home') }}">Trang chủ</a></li>
             <li><a href="{{ route('phim.index') }}">Kho phim (30 phim)</a></li>
@@ -145,7 +145,7 @@
         </div>
 
         <div class="col-lg-3 col-md-6 col-6">
-          <h3 class="cm-footer__heading">Góc điện ảnh</h3>
+          <h2 class="cm-footer__heading">Góc điện ảnh</h2>
           <ul class="list-unstyled cm-footer__links">
             <li><a href="{{ route('phim.index', ['trang_thai' => 'dang_chieu']) }}">Phim đang chiếu</a></li>
             <li><a href="{{ route('phim.index') }}">Tất cả phim</a></li>
@@ -153,7 +153,7 @@
         </div>
 
         <div class="col-lg-3 col-md-6">
-          <h3 class="cm-footer__heading">Hỗ trợ</h3>
+          <h2 class="cm-footer__heading">Hỗ trợ</h2>
           <ul class="list-unstyled cm-footer__links">
             <li>Hotline: <strong class="text-white">(0236) 3841 323</strong></li>
             <li>Giờ mở cửa: 08:30 – 23:30</li>
